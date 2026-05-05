@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FarmIQ v1 — Every Farm. Smarter.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf1e8;--sf:#fff;--sf2:#f4f8f0;
+  --nav:#0f1c12;--nav2:#162218;
+  --g7:#1a4228;--g6:#245c38;--g5:#2e7448;--g4:#3d8c5c;--g3:#5ca87a;--g2:#8fc9a6;--g1:#c6e4d2;--g0:#eef7f2;
+  --gd6:#8a6010;--gd5:#b88020;--gd4:#d4a040;--gd3:#e8be68;--gd1:#f6ecd4;--gd0:#fdf8ee;
+  --rd5:#a82820;--rd1:#fae6e4;--rd0:#fef4f3;
+  --am5:#a06018;--am1:#f8e8d0;
+  --bl5:#1e5080;--bl1:#ddeef8;
+  --t9:#0a160c;--t7:#1c3022;--t5:#3a5040;--t4:#587060;--t3:#7a9080;--t2:#aac0b0;--t1:#ccddd5;
+  --bd:#b8ccc0;--bdl:#d8ead0;
+  --fh:'Sora',sans-serif;--fb:'DM Sans',sans-serif;
+  --r1:5px;--r2:9px;--r3:13px;--r4:18px;--r5:26px;--rf:999px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;
+  --sh1:0 1px 4px rgba(0,0,0,.06);
+  --sh2:0 4px 16px rgba(0,0,0,.09),0 1px 4px rgba(0,0,0,.04);
+  --sh3:0 8px 28px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.05);
+  --sh4:0 16px 48px rgba(0,0,0,.15),0 6px 16px rgba(0,0,0,.07);
+  --tf:130ms cubic-bezier(.4,0,.2,1);
+  --tb:240ms cubic-bezier(.4,0,.2,1);
+  --tsp:480ms cubic-bezier(.34,1.56,.64,1);
+  --sbw:216px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:13px;-webkit-tap-highlight-color:transparent;}
+body{font-family:var(--fb);background:var(--bg);color:var(--t5);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.55;}
+button,input,select{font-family:inherit;font-size:inherit;cursor:pointer;}
+input,select{cursor:text;}
+
+/* SCREENS */
+.sc{position:fixed;inset:0;z-index:200;transition:opacity .4s ease,transform .4s ease;}
+.sc.out{opacity:0;pointer-events:none;transform:scale(.97) translateY(6px);}
+
+/* SPLASH */
+#sp{background:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.sp-bg{position:absolute;inset:0;}
+.sp-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.06);top:50%;left:50%;transform:translate(-50%,-50%);animation:rp 4s ease-in-out infinite;}
+.sp-ring:nth-child(1){width:150px;height:150px;}
+.sp-ring:nth-child(2){width:280px;height:280px;animation-delay:.5s;}
+.sp-ring:nth-child(3){width:430px;height:430px;animation-delay:1s;}
+.sp-ring:nth-child(4){width:600px;height:600px;animation-delay:1.5s;}
+@keyframes rp{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:.08;transform:translate(-50%,-50%) scale(1.05);}}
+.sp-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:var(--s3);animation:fu .8s var(--tsp) .2s both;}
+@keyframes fu{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.sp-logo{width:76px;height:76px;background:linear-gradient(140deg,var(--g4),var(--g7));border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(255,255,255,.08),var(--sh4);}
+.sp-name{font-family:var(--fh);font-size:2.6rem;font-weight:800;color:#fff;letter-spacing:-.06em;}
+.sp-name em{color:var(--gd4);font-style:normal;}
+.sp-tag{font-size:.7rem;color:var(--t3);letter-spacing:.16em;text-transform:uppercase;}
+.sp-bar{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:100px;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.sp-fill{height:100%;background:var(--g3);border-radius:2px;width:0;animation:lbar 2.5s ease .5s forwards;}
+@keyframes lbar{0%{width:0}60%{width:62%}100%{width:100%}}
+
+/* ONBOARDING */
+#ob{background:var(--nav);display:flex;flex-direction:column;}
+.ob-track{flex:1;position:relative;overflow:hidden;}
+.ob-sl{position:absolute;inset:0;padding:var(--s8) var(--s6) var(--s4);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateX(40px);pointer-events:none;transition:all .45s cubic-bezier(.4,0,.2,1);}
+.ob-sl.a{opacity:1;transform:translateX(0);pointer-events:auto;}
+.ob-sl.p{opacity:0;transform:translateX(-40px);}
+.ob-art{width:180px;height:180px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:var(--s8);}
+.ob-glow{position:absolute;inset:0;border-radius:50%;}
+.ob-h{font-family:var(--fh);font-size:1.8rem;font-weight:700;color:#fff;text-align:center;letter-spacing:-.04em;line-height:1.2;margin-bottom:var(--s3);}
+.ob-d{font-size:.85rem;color:rgba(255,255,255,.4);text-align:center;line-height:1.8;max-width:290px;}
+.ob-foot{padding:var(--s5) var(--s6) var(--s8);display:flex;flex-direction:column;gap:var(--s4);}
+.ob-dots{display:flex;gap:var(--s2);justify-content:center;}
+.dot{height:4px;border-radius:4px;cursor:pointer;transition:all var(--tb);}
+.dot.on{width:22px;background:var(--g3);}
+.dot:not(.on){width:7px;background:rgba(255,255,255,.16);}
+.ob-acts{display:flex;gap:var(--s3);}
+.btn-sk{flex:1;padding:var(--s3) var(--s4);border-radius:var(--rf);color:rgba(255,255,255,.35);font-size:.82rem;font-weight:500;border:1px solid rgba(255,255,255,.1);background:transparent;transition:all var(--tb);}
+.btn-sk:hover{color:rgba(255,255,255,.65);background:rgba(255,255,255,.06);}
+.btn-nx{flex:2.2;padding:var(--s3) var(--s5);border-radius:var(--rf);background:var(--g5);color:#fff;font-size:.86rem;font-weight:600;font-family:var(--fh);display:flex;align-items:center;justify-content:center;gap:var(--s2);border:none;transition:all var(--tb);}
+.btn-nx:hover{background:var(--g4);transform:translateY(-1px);}
+
+/* USER TYPE */
+#ut{background:var(--bg);display:flex;align-items:center;justify-content:center;overflow-y:auto;}
+.ut-w{width:100%;max-width:450px;padding:var(--s8) var(--s5);display:flex;flex-direction:column;gap:var(--s5);}
+.ut-logo{display:flex;align-items:center;justify-content:center;gap:var(--s2);animation:fu .5s var(--tsp) .05s both;}
+.ut-li{width:30px;height:30px;background:linear-gradient(135deg,var(--g4),var(--g7));border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.ut-ln{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:var(--t9);letter-spacing:-.04em;}
+.ut-ln em{color:var(--g5);font-style:normal;}
+.ut-hd{text-align:center;animation:fu .5s var(--tsp) .1s both;}
+.ut-hd h2{font-family:var(--fh);font-size:1.6rem;font-weight:700;color:var(--t9);letter-spacing:-.04em;margin-bottom:var(--s2);}
+.ut-hd p{font-size:.83rem;color:var(--t4);line-height:1.6;}
+.ut-cards{display:flex;flex-direction:column;gap:var(--s3);}
+.ut-c{background:var(--sf);border-radius:var(--r4);padding:var(--s5);border:2px solid var(--bdl);cursor:pointer;display:flex;align-items:center;gap:var(--s4);transition:all var(--tb);animation:fu .5s var(--tsp) both;position:relative;overflow:hidden;}
+.ut-c:nth-child(1){animation-delay:.18s;}
+.ut-c:nth-child(2){animation-delay:.28s;}
+.ut-c:nth-child(3){animation-delay:.38s;}
+.ut-c::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity var(--tb);}
+.ut-c.fm::after{background:linear-gradient(135deg,var(--g0) 0%,transparent 55%);}
+.ut-c.as::after{background:linear-gradient(135deg,var(--gd0) 0%,transparent 55%);}
+.ut-c.by::after{background:linear-gradient(135deg,var(--bl1) 0%,transparent 55%);}
+.ut-c:hover,.ut-c.on{border-color:var(--g3);box-shadow:var(--sh2);transform:translateY(-2px);}
+.ut-c:hover::after,.ut-c.on::after{opacity:1;}
+.ut-c.on{border-color:var(--g5);}
+.ut-ci{width:50px;height:50px;border-radius:var(--r3);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;font-size:1.4rem;}
+.fm .ut-ci{background:var(--g1);}
+.as .ut-ci{background:var(--gd1);}
+.by .ut-ci{background:var(--bl1);}
+.ut-info{flex:1;position:relative;z-index:1;}
+.ut-nm{font-family:var(--fh);font-size:.94rem;font-weight:600;color:var(--t9);margin-bottom:3px;}
+.ut-ds{font-size:.74rem;color:var(--t4);line-height:1.55;}
+.ut-ar{color:var(--t1);transition:all var(--tb);position:relative;z-index:1;font-size:1rem;}
+.ut-c:hover .ut-ar,.ut-c.on .ut-ar{transform:translateX(4px);color:var(--g5);}
+.btn-go{padding:var(--s4) var(--s5);border-radius:var(--rf);background:var(--g6);color:#fff;font-size:.9rem;font-weight:600;font-family:var(--fh);width:100%;display:flex;align-items:center;justify-content:center;gap:var(--s2);transition:all var(--tb);animation:fu .5s var(--tsp) .48s both;border:none;}
+.btn-go:disabled{opacity:.38;pointer-events:none;}
+.btn-go:not(:disabled):hover{background:var(--g5);transform:translateY(-1px);box-shadow:0 6px 20px rgba(36,92,56,.4);}
+
+/* APP SHELL */
+#app{display:none;min-height:100vh;}
+#app.on{display:flex;}
+.sidebar{width:var(--sbw);background:var(--nav);height:100vh;position:fixed;left:0;top:0;z-index:50;display:flex;flex-direction:column;}
+.sb-logo{padding:var(--s5) var(--s5) var(--s3);display:flex;align-items:center;gap:var(--s3);}
+.sb-li{width:30px;height:30px;background:linear-gradient(135deg,var(--g4),var(--g6));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.sb-ln{font-family:var(--fh);font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:-.05em;}
+.sb-ln em{color:var(--gd4);font-style:normal;}
+.sb-nav{flex:1;overflow-y:auto;padding-bottom:var(--s4);scrollbar-width:none;}
+.sb-nav::-webkit-scrollbar{display:none;}
+.sb-sec{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.18);padding:var(--s4) var(--s5) var(--s2);}
+.sb-i{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s5);cursor:pointer;transition:all var(--tf);position:relative;color:rgba(255,255,255,.4);font-size:.78rem;font-weight:500;margin:1px 0;}
+.sb-i::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g4);border-radius:0 3px 3px 0;transform:scaleY(0);transition:transform var(--tb);}
+.sb-i:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.72);}
+.sb-i.on{background:rgba(61,140,92,.14);color:var(--g2);}
+.sb-i.on::before{transform:scaleY(1);}
+.sb-ic{width:26px;height:26px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:background var(--tf);}
+.sb-i.on .sb-ic{background:rgba(61,140,92,.2);}
+.sb-badge{margin-left:auto;background:var(--rd5);color:#fff;font-size:.58rem;font-weight:700;border-radius:var(--rf);padding:1px 6px;}
+.sb-ft{padding:var(--s3) var(--s5);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:var(--s3);}
+.sb-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--g4),var(--g6));display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:700;color:#fff;flex-shrink:0;}
+.sb-un{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.78);}
+.sb-ur{font-size:.6rem;color:rgba(255,255,255,.26);}
+
+/* MAIN CONTENT */
+.main{margin-left:var(--sbw);flex:1;min-height:100vh;display:flex;flex-direction:column;}
+.view{display:none;flex-direction:column;flex:1;animation:vin .3s ease both;}
+.view.on{display:flex;}
+@keyframes vin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.ph{background:var(--sf);border-bottom:1px solid var(--bdl);padding:var(--s4) var(--s6);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;}
+.ph h1{font-family:var(--fh);font-size:1.02rem;font-weight:700;color:var(--t9);letter-spacing:-.03em;}
+.ph-sub{font-size:.68rem;color:var(--t3);margin-top:1px;}
+.ph-acts{display:flex;gap:var(--s2);}
+.pbtn{padding:var(--s2) var(--s3);border-radius:var(--r2);font-size:.73rem;font-weight:500;display:flex;align-items:center;gap:5px;transition:all var(--tb);border:1px solid var(--bd);background:transparent;color:var(--t4);}
+.pbtn:hover{background:var(--g0);border-color:var(--g2);color:var(--g6);}
+.pbtn.p{background:var(--g6);border-color:var(--g6);color:#fff;}
+.pbtn.p:hover{background:var(--g5);}
+.ca{flex:1;overflow-y:auto;padding:var(--s5) var(--s6);}
+.ca::-webkit-scrollbar{width:4px;}
+.ca::-webkit-scrollbar-thumb{background:var(--bdl);border-radius:2px;}
+
+/* CORE COMPONENTS */
+.card{background:var(--sf);border-radius:var(--r3);border:1px solid var(--bdl);overflow:hidden;transition:box-shadow var(--tb);}
+.card:hover{box-shadow:var(--sh2);}
+.ch{padding:var(--s4) var(--s5);border-bottom:1px solid var(--bdl);display:flex;align-items:center;justify-content:space-between;}
+.ct{font-family:var(--fh);font-size:.82rem;font-weight:600;color:var(--t9);}
+.cb{padding:var(--s4) var(--s5);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);}
+.mb3{margin-bottom:var(--s3);}.mb4{margin-bottom:var(--s4);}.mb5{margin-bottom:var(--s5);}
+.mt4{margin-top:var(--s4);}
+
+/* SECTION LABEL */
+.slbl{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);margin:var(--s5) 0 var(--s3);display:flex;align-items:center;gap:var(--s2);}
+.slbl::after{content:'';flex:1;height:1px;background:var(--bdl);}
+
+/* CHIPS */
+.chips{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s4);}
+.chip{display:flex;align-items:center;gap:5px;padding:var(--s2) var(--s3);border-radius:var(--rf);border:1.5px solid var(--bd);cursor:pointer;transition:all var(--tb);background:var(--sf);font-size:.76rem;font-weight:500;color:var(--t4);user-select:none;}
+.chip:hover{border-color:var(--g3);color:var(--g6);background:var(--g0);}
+.chip.on{border-color:var(--g5);background:var(--g6);color:#fff;box-shadow:0 2px 8px rgba(36,92,56,.25);transform:translateY(-1px);}
+.chip.add-c{border-style:dashed;color:var(--t3);}
+.chip.add-c:hover{border-color:var(--gd4);color:var(--gd6);background:var(--gd0);}
+
+/* TABS */
+.tabs{display:flex;border-bottom:2px solid var(--bdl);margin-bottom:var(--s4);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:var(--s3) var(--s4);font-size:.75rem;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all var(--tb);white-space:nowrap;}
+.tab:hover{color:var(--t7);}
+.tab.on{color:var(--g6);border-bottom-color:var(--g5);}
+.tabp{display:none;animation:vin .24s ease both;}
+.tabp.on{display:block;}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;padding:2px 7px;border-radius:var(--rf);font-size:.65rem;font-weight:600;white-space:nowrap;}
+.bg{background:var(--g1);color:var(--g7);}
+.bo{background:var(--gd1);color:var(--gd6);}
+.br{background:var(--rd1);color:var(--rd5);}
+.ba{background:var(--am1);color:var(--am5);}
+.bb{background:var(--bl1);color:var(--bl5);}
+.bw{background:#eeeeec;color:#5a6858;}
+
+/* ALERTS */
+.alrt{border-radius:var(--r2);padding:var(--s3) var(--s4);display:flex;align-items:flex-start;gap:var(--s3);margin-bottom:var(--s2);border:1px solid;}
+.alrt.d{background:var(--rd0);border-color:var(--rd1);}
+.alrt.w{background:var(--am1);border-color:#e8c898;}
+.alrt.i{background:var(--bl1);border-color:#b4d4f0;}
+.alrt.ok{background:var(--g0);border-color:var(--g1);}
+.alrt-ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem;}
+.alrt.d .alrt-ic{background:var(--rd1);}
+.alrt.w .alrt-ic{background:#e8c898;}
+.alrt.i .alrt-ic{background:#b4d4f0;}
+.alrt.ok .alrt-ic{background:var(--g1);}
+.alrt-t{font-size:.76rem;font-weight:600;color:var(--t7);margin-bottom:2px;}
+.alrt-b{font-size:.72rem;color:var(--t4);line-height:1.6;}
+
+/* DATA ROWS */
+.dr{display:flex;justify-content:space-between;padding:var(--s3) 0;border-bottom:1px solid var(--bdl);gap:var(--s4);}
+.dr:last-child{border-bottom:none;}
+.dk{font-size:.73rem;color:var(--t4);font-weight:500;flex-shrink:0;min-width:110px;}
+.dv{font-size:.75rem;color:var(--t7);font-weight:500;text-align:right;flex:1;}
+
+/* INFO BLOCK */
+.ib{background:var(--sf2);border-radius:var(--r2);padding:var(--s4);border:1px solid var(--bdl);margin-bottom:var(--s3);}
+.ib-t{font-family:var(--fh);font-size:.78rem;font-weight:600;color:var(--t7);margin-bottom:var(--s2);}
+.ib-b{font-size:.74rem;color:var(--t5);line-height:1.7;}
+.ib-b strong{color:var(--t7);}
+
+/* TIP */
+.tip{background:linear-gradient(135deg,var(--gd0),#fffef6);border:1px solid #ecdcaa;border-radius:var(--r2);padding:var(--s4);display:flex;gap:var(--s3);margin-bottom:var(--s4);}
+.tip-b{font-size:.74rem;color:var(--gd6);line-height:1.65;flex:1;}
+.tip-b strong{font-weight:600;display:block;margin-bottom:2px;}
+
+/* ACCORDION */
+.acc{border:1px solid var(--bdl);border-radius:var(--r2);margin-bottom:var(--s2);overflow:hidden;background:var(--sf);}
+.acc-h{padding:var(--s3) var(--s4);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);transition:background var(--tf);}
+.acc-h:hover{background:var(--sf2);}
+.acc.open .acc-h{background:var(--g0);}
+.acc-hl{display:flex;align-items:center;gap:var(--s3);flex:1;}
+.acc-ic{width:26px;height:26px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;}
+.acc-t{font-family:var(--fh);font-size:.78rem;font-weight:600;color:var(--t7);}
+.acc-s{font-size:.66rem;color:var(--t3);margin-top:1px;}
+.acc-r{display:flex;align-items:center;gap:var(--s3);flex-shrink:0;}
+.acc-ar{color:var(--t2);transition:transform var(--tb),color var(--tf);font-size:.7rem;}
+.acc.open .acc-ar{transform:rotate(180deg);color:var(--g5);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .26s ease;opacity:0;}
+.acc.open .acc-body{opacity:1;}
+.acc-bi{padding:var(--s4);border-top:1px solid var(--bdl);}
+.sev{display:flex;gap:3px;}
+.sv{width:5px;height:5px;border-radius:50%;background:var(--bdl);}
+.sv.r{background:var(--rd5);}
+.sv.a{background:var(--gd4);}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:32px;}
+.tl::before{content:'';position:absolute;left:10px;top:18px;bottom:18px;width:2px;background:var(--bdl);}
+.tl-i{position:relative;margin-bottom:var(--s5);}
+.tl-dot{position:absolute;left:-32px;top:3px;width:22px;height:22px;border-radius:50%;border:3px solid var(--bg);z-index:1;font-size:.6rem;display:flex;align-items:center;justify-content:center;}
+.tl-h{background:var(--gd4);}.tl-g{background:var(--g4);}.tl-a{background:var(--g7);}.tl-f{background:var(--rd5);}
+.tl-hdr{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s2);}
+.tl-nm{font-family:var(--fh);font-size:.84rem;font-weight:600;color:var(--t9);}
+.tl-body{background:var(--sf);border:1px solid var(--bdl);border-radius:var(--r2);padding:var(--s4);}
+.tl-met{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s3);}
+.tl-m{background:var(--sf2);border-radius:var(--r1);padding:var(--s2) var(--s3);text-align:center;}
+.tm-v{font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--t9);}
+.tm-k{font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
+.tl-note{font-size:.73rem;color:var(--t5);line-height:1.68;}
+
+/* FEED TABLE */
+.ftbl{width:100%;border-collapse:collapse;font-size:.72rem;}
+.ftbl th{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);text-align:left;padding:var(--s2) var(--s3);background:var(--sf2);border-bottom:1px solid var(--bdl);}
+.ftbl td{padding:var(--s2) var(--s3);color:var(--t5);border-bottom:1px solid var(--bdl);line-height:1.5;vertical-align:top;}
+.ftbl tr:last-child td{border-bottom:none;}
+.ftbl tr:hover td{background:var(--sf2);}
+.ftbl td:first-child{font-weight:600;color:var(--t7);}
+
+/* VACC ROWS */
+.vrow{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--bdl);}
+.vrow:last-child{border-bottom:none;}
+.vday{font-family:var(--fh);font-size:.7rem;font-weight:700;color:var(--t9);min-width:68px;background:var(--sf2);border-radius:var(--r1);padding:3px var(--s2);text-align:center;flex-shrink:0;}
+.vname{font-size:.74rem;font-weight:600;color:var(--t7);}
+.vmeth{font-size:.66rem;color:var(--t3);margin-top:1px;}
+
+/* WELCOME BANNER */
+.wel{background:linear-gradient(135deg,var(--g7),var(--g5));border-radius:var(--r4);padding:var(--s5) var(--s6);margin-bottom:var(--s5);display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;}
+.wel::before{content:'';position:absolute;right:-15px;top:-15px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.05);}
+.wg{font-size:.65rem;color:rgba(255,255,255,.48);font-weight:500;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px;}
+.wn{font-family:var(--fh);font-size:1.28rem;font-weight:700;color:#fff;letter-spacing:-.04em;}
+.wd{font-size:.68rem;color:rgba(255,255,255,.36);margin-top:4px;}
+.w-ic{width:48px;height:48px;background:rgba(255,255,255,.1);border-radius:var(--r3);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);font-size:1.4rem;flex-shrink:0;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-bottom:var(--s5);}
+.stat{background:var(--sf);border-radius:var(--r3);padding:var(--s4);border:1px solid var(--bdl);position:relative;overflow:hidden;transition:all var(--tb);}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--sh2);}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.sg::after{background:var(--g4);}.so::after{background:var(--gd4);}.sr::after{background:var(--rd5);}.sb::after{background:var(--bl5);}
+.st-ic{width:30px;height:30px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;margin-bottom:var(--s3);font-size:1rem;}
+.sg .st-ic{background:var(--g1);}.so .st-ic{background:var(--gd1);}.sr .st-ic{background:var(--rd1);}.sb .st-ic{background:var(--bl1);}
+.st-v{font-family:var(--fh);font-size:1.45rem;font-weight:700;color:var(--t9);letter-spacing:-.04em;line-height:1;margin-bottom:3px;}
+.st-l{font-size:.66rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;}
+.st-tr{position:absolute;top:var(--s3);right:var(--s3);font-size:.63rem;font-weight:600;padding:2px 6px;border-radius:var(--rf);}
+.tr-up{background:var(--g1);color:var(--g7);}.tr-dn{background:var(--rd1);color:var(--rd5);}
+
+/* OVERVIEW CARDS */
+.ov-c{background:var(--sf);border:1px solid var(--bdl);border-radius:var(--r3);overflow:hidden;cursor:pointer;transition:all var(--tb);}
+.ov-c:hover{transform:translateY(-2px);box-shadow:var(--sh2);}
+.ov-h{padding:var(--s3) var(--s4);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdl);}
+.ov-hl{display:flex;align-items:center;gap:var(--s3);}
+.ov-ic{width:32px;height:32px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.ov-nm{font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--t9);}
+.ov-sub{font-size:.64rem;color:var(--t3);}
+.ov-bd{padding:var(--s4);}
+.ov-ms{display:flex;gap:var(--s4);}
+.ov-m{flex:1;}
+.ovm-v{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--t9);line-height:1;margin-bottom:2px;}
+.ovm-k{font-size:.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;}
+.prog{height:4px;background:var(--bdl);border-radius:2px;overflow:hidden;margin-top:var(--s3);}
+.prog-f{height:100%;border-radius:2px;background:var(--g4);transition:width 1s ease;}
+
+/* ACTIVITY */
+.act-i{display:flex;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--bdl);}
+.act-i:last-child{border-bottom:none;}
+.act-d{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.ag{background:var(--g4);}.ao{background:var(--gd4);}.ar{background:var(--rd5);}.ab{background:var(--bl5);}
+.act-tx{font-size:.73rem;color:var(--t5);line-height:1.55;flex:1;}
+.act-tx strong{color:var(--t7);font-weight:600;}
+.act-tm{font-size:.63rem;color:var(--t2);white-space:nowrap;flex-shrink:0;}
+
+/* QA BUTTONS */
+.qa-g{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-bottom:var(--s5);}
+.qa-b{background:var(--sf);border:1px solid var(--bdl);border-radius:var(--r3);padding:var(--s4) var(--s3);cursor:pointer;transition:all var(--tb);display:flex;flex-direction:column;align-items:center;gap:var(--s2);}
+.qa-b:hover{transform:translateY(-2px);box-shadow:var(--sh2);}
+.qa-ic{width:34px;height:34px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:transform var(--tb);}
+.qa-b:hover .qa-ic{transform:scale(1.1);}
+.qa-l{font-size:.66rem;font-weight:600;color:var(--t4);text-align:center;line-height:1.35;}
+
+/* CALCULATOR */
+.calc-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-bottom:var(--s4);}
+.calc-f{display:flex;flex-direction:column;gap:var(--s2);}
+.calc-lbl{font-size:.64rem;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:.08em;}
+.calc-iw{display:flex;align-items:center;background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--r2);overflow:hidden;transition:border-color var(--tf);}
+.calc-iw:focus-within{border-color:var(--g4);}
+.calc-inp{flex:1;padding:var(--s3);border:none;outline:none;font-size:.88rem;font-weight:600;color:var(--t9);background:transparent;font-family:var(--fh);}
+.calc-inp[type=number]{-moz-appearance:textfield;}
+.calc-inp[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
+.calc-u{padding:var(--s2) var(--s3);background:var(--sf2);border-left:1px solid var(--bdl);font-size:.64rem;font-weight:600;color:var(--t3);white-space:nowrap;text-transform:uppercase;}
+.res-g{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);}
+.res-c{background:var(--sf);border:1px solid var(--bdl);border-radius:var(--r2);padding:var(--s4);position:relative;overflow:hidden;}
+.res-c::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g4);}
+.res-v{font-family:var(--fh);font-size:1.08rem;font-weight:700;color:var(--g6);letter-spacing:-.03em;margin-bottom:2px;}
+.res-l{font-size:.67rem;color:var(--t4);font-weight:500;}
+.res-n{font-size:.62rem;color:var(--t2);margin-top:2px;font-style:italic;}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity var(--tb);backdrop-filter:blur(3px);}
+.modal-ov.open{opacity:1;pointer-events:auto;}
+.modal{background:var(--sf);border-radius:var(--r5);padding:var(--s6);width:90%;max-width:410px;max-height:80vh;overflow-y:auto;box-shadow:var(--sh4);transform:translateY(18px) scale(.97);transition:transform var(--tsp);}
+.modal-ov.open .modal{transform:translateY(0) scale(1);}
+.modal-t{font-family:var(--fh);font-size:1.02rem;font-weight:700;color:var(--t9);margin-bottom:var(--s5);}
+.fld{margin-bottom:var(--s4);}
+.flbl{display:block;font-size:.68rem;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--s2);}
+.finp,.fsel{width:100%;padding:var(--s3) var(--s4);border:1.5px solid var(--bd);border-radius:var(--r2);font-size:.83rem;color:var(--t9);outline:none;transition:border-color var(--tf);background:var(--sf);}
+.finp:focus,.fsel:focus{border-color:var(--g4);}
+.modal-acts{display:flex;gap:var(--s3);margin-top:var(--s5);}
+.btn-sec{flex:1;padding:var(--s3);border-radius:var(--r2);border:1.5px solid var(--bd);background:transparent;color:var(--t4);font-size:.8rem;font-weight:600;transition:all var(--tb);}
+.btn-sec:hover{background:var(--sf2);}
+.btn-prim{flex:2;padding:var(--s3);border-radius:var(--r2);border:none;background:var(--g6);color:#fff;font-size:.8rem;font-weight:600;font-family:var(--fh);transition:all var(--tb);}
+.btn-prim:hover{background:var(--g5);}
+
+/* TOGGLE */
+.tog-row{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) 0;border-bottom:1px solid var(--bdl);}
+.tog-row:last-child{border-bottom:none;}
+.tog-t{font-size:.77rem;font-weight:600;color:var(--t7);}
+.tog-s{font-size:.67rem;color:var(--t3);}
+.tog{width:34px;height:19px;border-radius:10px;background:var(--bd);position:relative;cursor:pointer;transition:background var(--tb);flex-shrink:0;}
+.tog.on{background:var(--g5);}
+.tog::after{content:'';position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform var(--tb);box-shadow:0 1px 3px rgba(0,0,0,.18);}
+.tog.on::after{transform:translateX(15px);}
+
+/* WEATHER */
+.wx{background:var(--sf);border:1px solid var(--bdl);border-radius:var(--r3);padding:var(--s4);display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s5);}
+.wx-t{font-family:var(--fh);font-size:1.6rem;font-weight:700;color:var(--t9);letter-spacing:-.05em;}
+.wx-c{font-size:.76rem;font-weight:600;color:var(--t7);}
+.wx-l{font-size:.66rem;color:var(--t3);}
+.wxd-v{font-family:var(--fh);font-size:.82rem;font-weight:600;color:var(--t7);}
+.wxd-k{font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;}
+
+/* MOBILE NAV */
+.bot-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--bdl);padding:var(--s2) var(--s1);z-index:50;justify-content:space-around;box-shadow:0 -4px 20px rgba(0,0,0,.07);}
+.bn-i{display:flex;flex-direction:column;align-items:center;gap:3px;padding:var(--s2) var(--s3);border-radius:var(--r2);cursor:pointer;transition:all var(--tb);color:var(--t2);flex:1;background:none;border:none;}
+.bn-i.on{color:var(--g6);}
+.bn-i.on .bn-ic{background:var(--g0);}
+.bn-ic{width:24px;height:24px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;transition:background var(--tf);font-size:.85rem;}
+.bn-l{font-size:.55rem;font-weight:600;text-transform:uppercase;}
+
+/* COMING SOON */
+.coming-soon{text-align:center;padding:var(--s8) var(--s6);display:flex;flex-direction:column;align-items:center;gap:var(--s4);}
+.cs-icon{font-size:2.5rem;opacity:.4;}
+.cs-h{font-family:var(--fh);font-size:1.1rem;font-weight:600;color:var(--t7);letter-spacing:-.02em;}
+.cs-d{font-size:.78rem;color:var(--t3);line-height:1.65;max-width:280px;}
+.cs-bdg{display:inline-block;background:var(--g1);color:var(--g7);font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:var(--rf);letter-spacing:.04em;}
+
+/* RESPONSIVE */
+@media(max-width:960px){.stats{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:1fr 1fr;}.qa-g{grid-template-columns:repeat(2,1fr);}.res-g{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){.sidebar{display:none;}.main{margin-left:0;}.ca{padding:var(--s4);padding-bottom:76px;}.ph{padding:var(--s3) var(--s4);}.bot-nav{display:flex;}.stats{grid-template-columns:1fr 1fr;}.g2{grid-template-columns:1fr;}.calc-g{grid-template-columns:1fr;}.res-g{grid-template-columns:1fr 1fr;}.tl-met{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:540px){.g3{grid-template-columns:1fr;}.qa-g{grid-template-columns:repeat(2,1fr);}.res-g{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ═══ SPLASH ═══ -->
+<div id="sp" class="sc">
+  <div class="sp-bg">
+    <div class="sp-ring"></div><div class="sp-ring"></div><div class="sp-ring"></div><div class="sp-ring"></div>
+  </div>
+  <div class="sp-c">
+    <div class="sp-logo">🌿</div>
+    <div class="sp-name">Farm<em>IQ</em></div>
+    <div class="sp-tag">Every Farm. Smarter.</div>
+  </div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+</div>
+
+<!-- ═══ ONBOARDING ═══ -->
+<div id="ob" class="sc out">
+  <div class="ob-track">
+    <div class="ob-sl a" id="osl0">
+      <div class="ob-art">
+        <div class="ob-glow" style="background:radial-gradient(circle,rgba(61,140,92,.22) 0%,transparent 70%)"></div>
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+          <rect x="20" y="28" width="120" height="90" rx="12" fill="rgba(61,140,92,.1)" stroke="rgba(61,140,92,.3)" stroke-width="1.5"/>
+          <rect x="34" y="44" width="36" height="28" rx="5" fill="rgba(61,140,92,.22)" stroke="rgba(61,140,92,.45)"/>
+          <rect x="80" y="44" width="36" height="28" rx="5" fill="rgba(61,140,92,.22)" stroke="rgba(61,140,92,.45)"/>
+          <rect x="34" y="84" width="86" height="9" rx="4" fill="rgba(61,140,92,.16)"/>
+          <rect x="34" y="98" width="56" height="9" rx="4" fill="rgba(61,140,92,.1)"/>
+          <circle cx="124" cy="32" r="22" fill="rgba(80,180,120,.16)" stroke="rgba(80,180,120,.4)" stroke-width="1.5"/>
+          <path d="M116 32l5.5 6 11-11" stroke="#4aac78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="ob-h">Your Farm,<br>Fully Digitised</div>
+      <div class="ob-d">Track poultry, livestock, and fish pond records in one smart platform built for Nigerian farming realities.</div>
+    </div>
+    <div class="ob-sl" id="osl1">
+      <div class="ob-art">
+        <div class="ob-glow" style="background:radial-gradient(circle,rgba(200,160,60,.22) 0%,transparent 70%)"></div>
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="52" fill="rgba(200,160,60,.08)" stroke="rgba(200,160,60,.25)" stroke-width="1.5"/>
+          <path d="M58 80C58 67 66 58 80 58s22 9 22 22" stroke="rgba(200,160,60,.75)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="64" y="80" width="32" height="28" rx="5" fill="rgba(200,160,60,.2)" stroke="rgba(200,160,60,.45)" stroke-width="1.2"/>
+          <circle cx="80" cy="73" r="6" fill="rgba(200,160,60,.4)"/>
+          <rect x="42" y="116" width="76" height="8" rx="4" fill="rgba(200,160,60,.14)"/>
+          <rect x="56" y="128" width="48" height="7" rx="3.5" fill="rgba(200,160,60,.09)"/>
+        </svg>
+      </div>
+      <div class="ob-h">Start Smart,<br>Start Right</div>
+      <div class="ob-d">New to farming? Get capital estimates, startup plans, breed guides, and infrastructure sizing tailored for Nigeria.</div>
+    </div>
+    <div class="ob-sl" id="osl2">
+      <div class="ob-art">
+        <div class="ob-glow" style="background:radial-gradient(circle,rgba(30,80,128,.22) 0%,transparent 70%)"></div>
+        <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+          <rect x="24" y="66" width="48" height="62" rx="7" fill="rgba(30,80,128,.12)" stroke="rgba(30,80,128,.3)" stroke-width="1.5"/>
+          <rect x="88" y="48" width="48" height="80" rx="7" fill="rgba(30,80,128,.12)" stroke="rgba(30,80,128,.3)" stroke-width="1.5"/>
+          <path d="M52 98 L112 70" stroke="rgba(30,80,128,.35)" stroke-width="1.5" stroke-dasharray="5 3" stroke-linecap="round"/>
+          <circle cx="52" cy="98" r="6" fill="rgba(61,140,92,.7)"/>
+          <circle cx="112" cy="70" r="6" fill="rgba(212,160,64,.7)"/>
+        </svg>
+      </div>
+      <div class="ob-h">Trade, Connect,<br>and Grow</div>
+      <div class="ob-d">Buyers browse verified farms, check quality ratings, and place orders. Farmers list products and reach customers across Nigeria.</div>
+    </div>
+  </div>
+  <div class="ob-foot">
+    <div class="ob-dots">
+      <div class="dot on" onclick="goSl(0)"></div>
+      <div class="dot" onclick="goSl(1)"></div>
+      <div class="dot" onclick="goSl(2)"></div>
+    </div>
+    <div class="ob-acts">
+      <button class="btn-sk" onclick="goUT()">Skip</button>
+      <button class="btn-nx" id="ob-btn" onclick="nextSl()">Next &#x2192;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ USER TYPE ═══ -->
+<div id="ut" class="sc out">
+  <div class="ut-w">
+    <div class="ut-logo">
+      <div class="ut-li">🌿</div>
+      <div class="ut-ln">Farm<em>IQ</em></div>
+    </div>
+    <div class="ut-hd">
+      <h2>How will you use FarmIQ?</h2>
+      <p>Select your role to personalise your experience</p>
+    </div>
+    <div class="ut-cards">
+      <div class="ut-c fm" onclick="selType(this)">
+        <div class="ut-ci">🌾</div>
+        <div class="ut-info">
+          <div class="ut-nm">I'm a Farmer</div>
+          <div class="ut-ds">Manage your farm — animals, health records, feeding schedules, growth tracking, and daily logs.</div>
+        </div>
+        <div class="ut-ar">&#x2192;</div>
+      </div>
+      <div class="ut-c as" onclick="selType(this)">
+        <div class="ut-ci">🌱</div>
+        <div class="ut-info">
+          <div class="ut-nm">Starting Out</div>
+          <div class="ut-ds">New to farming? Access capital guides, startup plans, breed recommendations, and infrastructure estimates.</div>
+        </div>
+        <div class="ut-ar">&#x2192;</div>
+      </div>
+      <div class="ut-c by" onclick="selType(this)">
+        <div class="ut-ci">🛒</div>
+        <div class="ut-info">
+          <div class="ut-nm">I Want to Buy</div>
+          <div class="ut-ds">Browse verified farms, check quality, place orders, and arrange delivery or pickup directly with farmers.</div>
+        </div>
+        <div class="ut-ar">&#x2192;</div>
+      </div>
+    </div>
+    <button class="btn-go" id="go-btn" onclick="enterApp()" disabled>Continue to FarmIQ &#x2192;</button>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="app">
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-li">🌿</div>
+      <div class="sb-ln">Farm<em>IQ</em></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-sec">Overview</div>
+      <div class="sb-i on" onclick="showV('home',this)"><div class="sb-ic">🏠</div>Dashboard</div>
+      <div class="sb-sec">Farm Sections</div>
+      <div class="sb-i" onclick="showV('poultry',this)"><div class="sb-ic">🐔</div>Poultry</div>
+      <div class="sb-i" onclick="showV('livestock',this)"><div class="sb-ic">🐐</div>Livestock</div>
+      <div class="sb-i" onclick="showV('pond',this)"><div class="sb-ic">🐟</div>Fish Pond</div>
+      <div class="sb-sec">Platform</div>
+      <div class="sb-i" onclick="showV('market',this)"><div class="sb-ic">🛒</div>Marketplace<span class="sb-badge">3</span></div>
+      <div class="sb-i" onclick="showV('learn',this)"><div class="sb-ic">📚</div>Learning Hub</div>
+      <div class="sb-i" onclick="showV('profile',this)"><div class="sb-ic">👤</div>Profile &amp; Settings</div>
+    </nav>
+    <div class="sb-ft">
+      <div class="sb-av">AO</div>
+      <div>
+        <div class="sb-un">Adeola Okonkwo</div>
+        <div class="sb-ur">Farm Manager · Lagos</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <!-- ─── DASHBOARD ─── -->
+    <div id="v-home" class="view on">
+      <div class="ph">
+        <div><h1>Dashboard</h1><div class="ph-sub">Sunday, 6 April 2026</div></div>
+        <div class="ph-acts">
+          <button class="pbtn" onclick="openM('m-notif')">🔔 Alerts</button>
+          <button class="pbtn p" onclick="openM('m-add')">+ Add Record</button>
+        </div>
+      </div>
+      <div class="ca">
+        <div class="wel">
+          <div>
+            <div class="wg">Good morning</div>
+            <div class="wn">Adeola Okonkwo</div>
+            <div class="wd">All farm sections active · Lagos, Nigeria</div>
+          </div>
+          <div class="w-ic">🌿</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat sg"><div class="st-tr tr-up">+12%</div><div class="st-ic">🐔</div><div class="st-v">1,840</div><div class="st-l">Total Birds</div></div>
+          <div class="stat so"><div class="st-tr tr-up">+4%</div><div class="st-ic">🐐</div><div class="st-v">64</div><div class="st-l">Livestock</div></div>
+          <div class="stat sr"><div class="st-tr tr-dn">3 New</div><div class="st-ic">⚠️</div><div class="st-v">3</div><div class="st-l">Health Alerts</div></div>
+          <div class="stat sb"><div class="st-tr tr-up">+₦18k</div><div class="st-ic">💰</div><div class="st-v">₦242k</div><div class="st-l">This Month</div></div>
+        </div>
+
+        <div class="slbl">Quick Actions</div>
+        <div class="qa-g">
+          <button class="qa-b" onclick="openM('m-add')"><div class="qa-ic" style="background:var(--g1)">➕</div><div class="qa-l">Add Animal</div></button>
+          <button class="qa-b"><div class="qa-ic" style="background:var(--rd1)">🩺</div><div class="qa-l">Health Check</div></button>
+          <button class="qa-b" onclick="showV('market',document.querySelectorAll('.sb-i')[4])"><div class="qa-ic" style="background:var(--bl1)">🛒</div><div class="qa-l">Marketplace</div></button>
+          <button class="qa-b"><div class="qa-ic" style="background:var(--gd1)">⚠️</div><div class="qa-l">Report Issue</div></button>
+        </div>
+
+        <div class="slbl">Farm Overview</div>
+        <div class="g3 mb5">
+          <div class="ov-c" onclick="showV('poultry',document.querySelectorAll('.sb-i')[1])">
+            <div class="ov-h"><div class="ov-hl"><div class="ov-ic" style="background:var(--g1)">🐔</div><div><div class="ov-nm">Poultry</div><div class="ov-sub">3 types active</div></div></div><span class="bdg bg">Healthy</span></div>
+            <div class="ov-bd"><div class="ov-ms"><div class="ov-m"><div class="ovm-v">1,500</div><div class="ovm-k">Broilers</div></div><div class="ov-m"><div class="ovm-v">280</div><div class="ovm-k">Layers</div></div><div class="ov-m"><div class="ovm-v">60</div><div class="ovm-k">Turkeys</div></div></div><div style="margin-top:var(--s3)"><div style="display:flex;justify-content:space-between;font-size:.65rem;color:var(--t3);margin-bottom:4px"><span>Next vaccination</span><span style="color:var(--g6);font-weight:600">In 3 days</span></div><div class="prog"><div class="prog-f" style="width:72%"></div></div></div></div>
+          </div>
+          <div class="ov-c" onclick="showV('livestock',document.querySelectorAll('.sb-i')[2])">
+            <div class="ov-h"><div class="ov-hl"><div class="ov-ic" style="background:var(--gd1)">🐐</div><div><div class="ov-nm">Livestock</div><div class="ov-sub">2 types active</div></div></div><span class="bdg ba">1 Alert</span></div>
+            <div class="ov-bd"><div class="ov-ms"><div class="ov-m"><div class="ovm-v">32</div><div class="ovm-k">Goats</div></div><div class="ov-m"><div class="ovm-v">18</div><div class="ovm-k">Sheep</div></div><div class="ov-m"><div class="ovm-v">14</div><div class="ovm-k">Pigs</div></div></div><div style="margin-top:var(--s3)"><div style="display:flex;justify-content:space-between;font-size:.65rem;color:var(--t3);margin-bottom:4px"><span>Next deworming</span><span style="color:var(--am5);font-weight:600">In 7 days</span></div><div class="prog"><div class="prog-f" style="width:45%;background:var(--gd4)"></div></div></div></div>
+          </div>
+          <div class="ov-c" onclick="showV('pond',document.querySelectorAll('.sb-i')[3])">
+            <div class="ov-h"><div class="ov-hl"><div class="ov-ic" style="background:var(--bl1)">🐟</div><div><div class="ov-nm">Fish Pond</div><div class="ov-sub">Catfish · 2 ponds</div></div></div><span class="bdg bb">On Track</span></div>
+            <div class="ov-bd"><div class="ov-ms"><div class="ov-m"><div class="ovm-v">2,000</div><div class="ovm-k">Catfish</div></div><div class="ov-m"><div class="ovm-v">6 mo</div><div class="ovm-k">Avg Age</div></div><div class="ov-m"><div class="ovm-v">680g</div><div class="ovm-k">Avg Wt</div></div></div><div style="margin-top:var(--s3)"><div style="display:flex;justify-content:space-between;font-size:.65rem;color:var(--t3);margin-bottom:4px"><span>Water change due</span><span style="color:var(--bl5);font-weight:600">Tomorrow</span></div><div class="prog"><div class="prog-f" style="width:88%;background:var(--bl5)"></div></div></div></div>
+          </div>
+        </div>
+
+        <div class="slbl">Recent Activity</div>
+        <div class="card mb5"><div class="cb" style="padding:var(--s4)">
+          <div class="act-i"><div class="act-d ag"></div><div class="act-tx"><strong>Feeding completed</strong> — 1,500 broilers given finisher feed, Pen A &amp; B</div><div class="act-tm">8:14 AM</div></div>
+          <div class="act-i"><div class="act-d ar"></div><div class="act-tx"><strong>Health alert</strong> — 3 broilers showing respiratory stress, Pen A Row 4</div><div class="act-tm">7:50 AM</div></div>
+          <div class="act-i"><div class="act-d ab"></div><div class="act-tx"><strong>Water change</strong> — Pond 1, 30% exchange complete, O₂ levels stable</div><div class="act-tm">Yesterday</div></div>
+          <div class="act-i"><div class="act-d ao"></div><div class="act-tx"><strong>Market listing</strong> — 200 table-size catfish listed at ₦1,400/kg</div><div class="act-tm">Yesterday</div></div>
+          <div class="act-i"><div class="act-d ag"></div><div class="act-tx"><strong>Sale completed</strong> — 12 live goats · Bashir Usman, Abuja · ₦216,000</div><div class="act-tm">2 days ago</div></div>
+        </div></div>
+
+        <div class="slbl">Environment Context</div>
+        <div class="wx mb5">
+          <div style="text-align:center"><div style="font-size:1.8rem">☀️</div><div class="wx-t">34°</div></div>
+          <div style="flex:1"><div class="wx-c">Partly Cloudy · Dry Season</div><div class="wx-l">Lagos, Nigeria · April</div></div>
+          <div style="display:flex;gap:var(--s5)">
+            <div><div class="wxd-v">68%</div><div class="wxd-k">Humidity</div></div>
+            <div><div class="wxd-v">NE</div><div class="wxd-k">Wind</div></div>
+            <div><div class="wxd-v">High</div><div class="wxd-k">UV Index</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── POULTRY ─── -->
+    <div id="v-poultry" class="view">
+      <div class="ph">
+        <div><h1>Poultry Management</h1><div class="ph-sub">Select bird type to view care data and guides</div></div>
+        <div class="ph-acts"><button class="pbtn p" onclick="openM('m-add')">+ Add Bird</button></div>
+      </div>
+      <div class="ca">
+        <div class="chips">
+          <div class="chip on" onclick="selChip(this,'pc','chicken')">🐔 Chicken</div>
+          <div class="chip" onclick="selChip(this,'pc','turkey')">🦃 Turkey</div>
+          <div class="chip" onclick="selChip(this,'pc','duck')">🦆 Duck</div>
+          <div class="chip" onclick="selChip(this,'pc','guinea')">🐦 Guinea Fowl</div>
+          <div class="chip add-c" onclick="openM('m-addtype')">+ Add Type</div>
+        </div>
+
+        <!-- CHICKEN - FULL DATA (V1) -->
+        <div id="pc-chicken">
+          <div class="tip"><div class="tip-b"><strong>Broiler vs Layer — Know Your Purpose</strong> Broilers are raised for meat (harvest 6–8 weeks, 1.8–2.5 kg). Layers produce eggs from ~18 weeks. Each type requires completely different management, feed, housing, and lighting. Never mix the two programmes.</div></div>
+          <div class="tabs">
+            <div class="tab on" onclick="swTab(this,'ckt','overview')">📋 Overview</div>
+            <div class="tab" onclick="swTab(this,'ckt','stages')">📈 Growth Stages</div>
+            <div class="tab" onclick="swTab(this,'ckt','feeding')">🌾 Feeding</div>
+            <div class="tab" onclick="swTab(this,'ckt','health')">💊 Health</div>
+            <div class="tab" onclick="swTab(this,'ckt','environ')">🏡 Environment</div>
+            <div class="tab" onclick="swTab(this,'ckt','startup')">🚀 Startup Guide</div>
+          </div>
+
+          <div id="ckt-overview" class="tabp on">
+            <div class="g2 mb4">
+              <div class="card"><div class="ch"><div class="ct">Broiler (Meat)</div><span class="bdg bg">6–8 Weeks</span></div><div class="cb">
+                <div class="dr"><div class="dk">Breeds (Nigeria)</div><div class="dv">Marshall, Arbor Acres, Ross 308, Cobb 500</div></div>
+                <div class="dr"><div class="dk">Market Weight</div><div class="dv">1.8–2.5 kg live weight</div></div>
+                <div class="dr"><div class="dk">Feed Conversion</div><div class="dv">1.8–2.2 kg feed per kg gained</div></div>
+                <div class="dr"><div class="dk">Stocking Density</div><div class="dv">8–10 birds per m²</div></div>
+                <div class="dr"><div class="dk">Acceptable Mortality</div><div class="dv">3–5% per cycle</div></div>
+                <div class="dr"><div class="dk">Profit Cycle</div><div class="dv">Every 8–10 weeks (incl. cleanup)</div></div>
+              </div></div>
+              <div class="card"><div class="ch"><div class="ct">Layer (Eggs)</div><span class="bdg bo">18–72 Weeks</span></div><div class="cb">
+                <div class="dr"><div class="dk">Breeds (Nigeria)</div><div class="dv">Isa Brown, Lohmann Brown, Black Harco</div></div>
+                <div class="dr"><div class="dk">Eggs per Year</div><div class="dv">280–320 at peak production</div></div>
+                <div class="dr"><div class="dk">Lay Onset</div><div class="dv">18–20 weeks</div></div>
+                <div class="dr"><div class="dk">Peak Lay Rate</div><div class="dv">90–95% at weeks 28–32</div></div>
+                <div class="dr"><div class="dk">Productive Life</div><div class="dv">72–80 weeks then cull</div></div>
+                <div class="dr"><div class="dk">Light Required</div><div class="dv">16 hours per day during production</div></div>
+              </div></div>
+            </div>
+            <div class="alrt ok mb3"><div class="alrt-ic">✅</div><div><div class="alrt-t">Source DOCs from Certified Hatcheries</div><div class="alrt-b">Buy Day-Old Chicks from reputable hatcheries: Chi Farms, Obasanjo Farms, Zartech. Quality chicks dramatically reduce early mortality. Pre-warm brooder 2–3 hours before arrival. First water: add glucose (5g/litre) or electrolyte supplement.</div></div></div>
+            <div class="alrt i"><div class="alrt-ic">💧</div><div><div class="alrt-t">Water Is as Critical as Feed</div><div class="alrt-b">Fresh clean water must be available at all times. Chickens consume roughly twice as much water as feed by weight. On hot Nigerian afternoons, provide cool water. Wash all drinkers daily. On vaccination days, remove all chlorine from water — it destroys live vaccines.</div></div></div>
+          </div>
+
+          <div id="ckt-stages" class="tabp">
+            <div class="tl">
+              <div class="tl-i"><div class="tl-dot tl-h"></div><div class="tl-hdr"><div class="tl-nm">Day-Old Chick (DOC)</div><span class="bdg bo">Day 1–7</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">37–38°C</div><div class="tm-k">Brooder Temp</div></div><div class="tl-m"><div class="tm-v">Chick Mash</div><div class="tm-k">Feed Type</div></div><div class="tl-m"><div class="tm-v">24 hrs</div><div class="tm-k">Light Daily</div></div></div><div class="tl-note">Give glucose/vitamin water on arrival 30 mins before feed. No drafts. Chicks piling = too cold; spreading to edges panting = too hot. Use 250W infrared bulb per 150 chicks. Lay newspaper on floor for first 3 days. Maintain brooder guard to keep chicks near heat source.</div></div></div>
+              <div class="tl-i"><div class="tl-dot tl-g"></div><div class="tl-hdr"><div class="tl-nm">Early Chick Phase</div><span class="bdg bg">Week 1–3</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">32–35°C</div><div class="tm-k">Brooder Temp</div></div><div class="tl-m"><div class="tm-v">Starter 21%</div><div class="tm-k">Feed Protein</div></div><div class="tl-m"><div class="tm-v">50–60/m²</div><div class="tm-k">Stocking</div></div></div><div class="tl-note">Reduce temperature ~3°C per week. Introduce wood shavings litter by Day 3. Begin vaccination schedule. Feed ad libitum. Clean drinkers 2–3x daily — contaminated water is a leading cause of early death. Replace wet soaked litter immediately.</div></div></div>
+              <div class="tl-i"><div class="tl-dot tl-g"></div><div class="tl-hdr"><div class="tl-nm">Grower / Finisher</div><span class="bdg bg">Week 3–8</span><span class="bdg bw">Broiler</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">24–27°C</div><div class="tm-k">Ambient Temp</div></div><div class="tl-m"><div class="tm-v">Grower→Finisher</div><div class="tm-k">Feed Phase</div></div><div class="tl-m"><div class="tm-v">1.8–2.5 kg</div><div class="tm-k">Target Weight</div></div></div><div class="tl-note">Explosive growth phase. Transition feeds gradually over 2–3 days. Good ventilation is critical — respiratory disease risk rises sharply with density and heat. Stop all antibiotics 5 days before slaughter (mandatory drug withdrawal period).</div></div></div>
+              <div class="tl-i"><div class="tl-dot tl-g"></div><div class="tl-hdr"><div class="tl-nm">Pullet Phase</div><span class="bdg bo">Week 1–18</span><span class="bdg bw">Layer</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">Chick→Grower</div><div class="tm-k">Feed Phase</div></div><div class="tl-m"><div class="tm-v">12–14 hrs</div><div class="tm-k">Light Daily</div></div><div class="tl-m"><div class="tm-v">~1.6 kg</div><div class="tm-k">Target Wt Wk18</div></div></div><div class="tl-note">NEVER give layer feed before 18 weeks — high calcium damages kidneys of young pullets. Do NOT increase light duration at any point during this phase. Premature lighting triggers early laying which causes small weak eggs and prolapse risk.</div></div></div>
+              <div class="tl-i"><div class="tl-dot tl-f"></div><div class="tl-hdr"><div class="tl-nm">Production Phase</div><span class="bdg br">Week 18–72</span><span class="bdg bw">Layer</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">Layer Mash</div><div class="tm-k">3.5% Calcium</div></div><div class="tl-m"><div class="tm-v">16 hrs/day</div><div class="tm-k">Light Required</div></div><div class="tl-m"><div class="tm-v">90–95%</div><div class="tm-k">Peak Lay Rate</div></div></div><div class="tl-note">Transition to layer feed from week 17. Increase light to 16 hrs by adding artificial lighting at dusk. Provide oyster shell free-choice for shell quality. Collect eggs 2–3x daily. A drop of more than 10% lay rate over 2 consecutive weeks signals disease, nutrition, or management problems.</div></div></div>
+            </div>
+          </div>
+
+          <div id="ckt-feeding" class="tabp">
+            <div class="card mb4"><div class="ch"><div class="ct">Broiler Feed Programme</div></div><div style="overflow-x:auto"><table class="ftbl"><thead><tr><th>Phase</th><th>Age</th><th>Feed Type</th><th>Protein</th><th>Amount</th></tr></thead><tbody><tr><td>Pre-Starter</td><td>Day 1–7</td><td>Chick Crumble</td><td>21–22%</td><td>Ad libitum</td></tr><tr><td>Starter</td><td>Wk 1–3</td><td>Starter Crumble</td><td>21–22%</td><td>Ad libitum</td></tr><tr><td>Grower</td><td>Wk 3–5</td><td>Grower Pellet</td><td>19–20%</td><td>Ad libitum</td></tr><tr><td>Finisher</td><td>Wk 5–8</td><td>Finisher Pellet</td><td>17–18%</td><td>Ad libitum</td></tr></tbody></table></div></div>
+            <div class="card mb4"><div class="ch"><div class="ct">Layer Feed Programme</div></div><div style="overflow-x:auto"><table class="ftbl"><thead><tr><th>Phase</th><th>Age</th><th>Feed Type</th><th>Calcium</th><th>Daily Amt</th></tr></thead><tbody><tr><td>Chick</td><td>Wk 0–6</td><td>Chick Starter</td><td>~1%</td><td>Ad libitum</td></tr><tr><td>Grower</td><td>Wk 6–14</td><td>Pullet Grower</td><td>~1%</td><td>~80g/bird</td></tr><tr><td>Pre-layer</td><td>Wk 14–18</td><td>Pre-layer</td><td>2–2.5%</td><td>~100g/bird</td></tr><tr><td>Layer</td><td>Wk 18–72</td><td>Layer Mash</td><td>3.5–4%</td><td>110–120g/bird</td></tr></tbody></table></div></div>
+            <div class="ib"><div class="ib-t">💡 Trusted Nigerian Feed Brands</div><div class="ib-b">CHI Feeds, Vital Feeds, Top Feeds, Zartech. Always check manufacture date — old or damp feed causes aflatoxin poisoning. Store feed in dry, cool, elevated, covered conditions. For large operations, consider custom mixing with maize, soya bean meal, PKC, fish meal, bone meal, and lysine — consult a qualified animal nutritionist for a formula.</div></div>
+          </div>
+
+          <div id="ckt-health" class="tabp">
+            <div class="slbl">Vaccination Schedule (Nigeria Standard)</div>
+            <div class="card mb4"><div class="cb" style="padding:var(--s3) var(--s4)">
+              <div class="vrow"><div class="vday">Day 1</div><div style="flex:1"><div class="vname">Marek's Disease</div><div class="vmeth">At hatchery — sub-cut injection</div></div><span class="bdg bw">Hatchery</span></div>
+              <div class="vrow"><div class="vday">Day 7–10</div><div style="flex:1"><div class="vname">Newcastle Disease (Lasota)</div><div class="vmeth">Eye/nose drop or drinking water</div></div><span class="bdg br">Critical</span></div>
+              <div class="vrow"><div class="vday">Day 14</div><div style="flex:1"><div class="vname">Gumboro IBD — 1st dose</div><div class="vmeth">Drinking water</div></div><span class="bdg br">Critical</span></div>
+              <div class="vrow"><div class="vday">Day 21</div><div style="flex:1"><div class="vname">Gumboro IBD — 2nd dose</div><div class="vmeth">Drinking water</div></div><span class="bdg ba">Important</span></div>
+              <div class="vrow"><div class="vday">Day 28</div><div style="flex:1"><div class="vname">Newcastle Booster (Clone 30)</div><div class="vmeth">Eye drop or spray</div></div><span class="bdg br">Critical</span></div>
+              <div class="vrow"><div class="vday">Wk 8–12</div><div style="flex:1"><div class="vname">Fowl Pox</div><div class="vmeth">Wing-web stab — layers only</div></div><span class="bdg ba">Layer</span></div>
+              <div class="vrow"><div class="vday">Wk 12–16</div><div style="flex:1"><div class="vname">Newcastle + IB (Inactivated)</div><div class="vmeth">Intramuscular injection</div></div><span class="bdg ba">Layer</span></div>
+            </div></div>
+            <div class="slbl">Common Diseases</div>
+            <div class="acc open" id="acc-nd">
+              <div class="acc-h" onclick="togAcc('acc-nd')"><div class="acc-hl"><div class="acc-ic" style="background:var(--rd1)">⚠️</div><div><div class="acc-t">Newcastle Disease (ND)</div><div class="acc-s">Highly contagious — can wipe out an entire flock in days</div></div></div><div class="acc-r"><div class="sev"><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div></div><div class="acc-ar">▼</div></div></div>
+              <div class="acc-body" style="max-height:600px"><div class="acc-bi"><div class="dr"><div class="dk">Signs</div><div class="dv">Gasping, coughing, twisted neck, green watery diarrhoea, sudden mass death</div></div><div class="dr"><div class="dk">Spread</div><div class="dv">Direct contact, contaminated feed/water/equipment, wild birds visiting</div></div><div class="dr"><div class="dk">Prevention</div><div class="dv">Strict vaccination (Day 7, 28, every 2 months for layers). No visitors in pen. Disinfect footwear.</div></div><div class="dr"><div class="dk">Treatment</div><div class="dv">No cure. Support with vitamins and electrolytes. Cull severely affected birds. Notify vet immediately.</div></div><div class="alrt d mt4"><div class="alrt-ic">⛔</div><div><div class="alrt-t">Notifiable Disease</div><div class="alrt-b">Mass mortality may require controlled culling. Report to your State Ministry of Agriculture immediately.</div></div></div></div></div>
+            </div>
+            <div class="acc" id="acc-gum">
+              <div class="acc-h" onclick="togAcc('acc-gum')"><div class="acc-hl"><div class="acc-ic" style="background:var(--rd1)">⚠️</div><div><div class="acc-t">Gumboro Disease (IBD)</div><div class="acc-s">Attacks the immune system — birds vulnerable to all secondary infections</div></div></div><div class="acc-r"><div class="sev"><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div><div class="sv"></div></div><div class="acc-ar">▼</div></div></div>
+              <div class="acc-body"><div class="acc-bi"><div class="dr"><div class="dk">Peak Risk Age</div><div class="dv">3–6 weeks (broilers most affected)</div></div><div class="dr"><div class="dk">Signs</div><div class="dv">Whitish/watery diarrhoea, lethargy, ruffled feathers, reluctance to move, huddling</div></div><div class="dr"><div class="dk">Prevention</div><div class="dv">Vaccinate Day 14 and 21. Use intermediate-plus strains in endemic areas.</div></div><div class="dr"><div class="dk">Support</div><div class="dv">Vitamins C and E, electrolytes in water. Stress reduction and good hygiene.</div></div></div></div>
+            </div>
+            <div class="acc" id="acc-flu">
+              <div class="acc-h" onclick="togAcc('acc-flu')"><div class="acc-hl"><div class="acc-ic" style="background:var(--rd1)">🦠</div><div><div class="acc-t">Avian Influenza (Bird Flu)</div><div class="acc-s">Zoonotic — can spread to humans. Mandatory notifiable disease.</div></div></div><div class="acc-r"><div class="sev"><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div><div class="sv r"></div></div><div class="acc-ar">▼</div></div></div>
+              <div class="acc-body"><div class="acc-bi"><div class="dr"><div class="dk">Signs</div><div class="dv">Sudden mass death, haemorrhaging around face and wattles, dramatic egg production drop</div></div><div class="dr"><div class="dk">Prevention</div><div class="dv">Strict biosecurity. Net-enclose farm from wild birds. Disinfect all visitors. No open-air housing.</div></div><div class="dr"><div class="dk">Action</div><div class="dv">Contact State Veterinary Officer or NAFDAC immediately. Do NOT move birds or sell.</div></div></div></div>
+            </div>
+            <div class="acc" id="acc-cocc">
+              <div class="acc-h" onclick="togAcc('acc-cocc')"><div class="acc-hl"><div class="acc-ic" style="background:var(--am1)">🔴</div><div><div class="acc-t">Coccidiosis</div><div class="acc-s">Common intestinal parasite — especially in wet, poorly managed litter</div></div></div><div class="acc-r"><div class="sev"><div class="sv a"></div><div class="sv a"></div><div class="sv a"></div><div class="sv"></div><div class="sv"></div></div><div class="acc-ar">▼</div></div></div>
+              <div class="acc-body"><div class="acc-bi"><div class="dr"><div class="dk">Signs</div><div class="dv">Blood-tinged droppings, pale comb, stunted growth, high mortality in severe cases</div></div><div class="dr"><div class="dk">Cause</div><div class="dv">Eimeria protozoan. Spreads through infected droppings in wet, damp litter.</div></div><div class="dr"><div class="dk">Prevention</div><div class="dv">Keep litter dry. Add anticoccidials (Amprolium) prophylactically in high-risk farms.</div></div><div class="dr"><div class="dk">Treatment</div><div class="dv">Amprolium (Coccivit) or Toltrazuril (Baycox) in water for 3–5 days. Follow with vitamins.</div></div></div></div>
+            </div>
+          </div>
+
+          <div id="ckt-environ" class="tabp">
+            <div class="g2 mb4">
+              <div class="card"><div class="ch"><div class="ct">Temperature Guide</div></div><div class="cb">
+                <div class="dr"><div class="dk">Day 1–3</div><div class="dv">37–38°C (brooder area only)</div></div>
+                <div class="dr"><div class="dk">Week 1</div><div class="dv">35–36°C</div></div>
+                <div class="dr"><div class="dk">Week 2</div><div class="dv">32–33°C</div></div>
+                <div class="dr"><div class="dk">Week 3</div><div class="dv">29–30°C</div></div>
+                <div class="dr"><div class="dk">Week 4+</div><div class="dv">26–28°C (Nigerian ambient OK)</div></div>
+                <div class="dr"><div class="dk">Adult comfort</div><div class="dv">18–26°C ideal</div></div>
+              </div></div>
+              <div class="card"><div class="ch"><div class="ct">Lighting Schedule</div></div><div class="cb">
+                <div class="dr"><div class="dk">DOC (Day 1–3)</div><div class="dv">24 hours continuous</div></div>
+                <div class="dr"><div class="dk">Broiler (Wk 2+)</div><div class="dv">23 on / 1 off (or 16/8 cycle)</div></div>
+                <div class="dr"><div class="dk">Pullet (Wk 1–18)</div><div class="dv">12–14 hrs — NEVER increase</div></div>
+                <div class="dr"><div class="dk">Layer (Production)</div><div class="dv">16 hrs/day — add artificial dusk</div></div>
+                <div class="dr"><div class="dk">Light intensity</div><div class="dv">10–20 lux, warm white bulbs</div></div>
+              </div></div>
+            </div>
+            <div class="ib mb3"><div class="ib-t">📐 Space Requirements</div><div class="ib-b">Allow <strong>0.08–0.1 m² per broiler</strong> (8–10 birds/m²). For 500 birds, minimum 50 m² floor area. For layers in battery cages, 450–550 cm² per bird. Overcrowding causes heat stress, disease spread, and poor weight gain — never compromise on space.</div></div>
+            <div class="ib mb3"><div class="ib-t">💨 Air Quality and Litter</div><div class="ib-b">The air inside should feel <strong>comfortably dry — not damp, stuffy, or smelling of ammonia</strong>. Ammonia from wet litter damages birds' respiratory tracts and eyes. Turn litter in the first 2 weeks. Replace wet patches immediately. Use wood shavings or rice husks 5–8 cm deep.</div></div>
+            <div class="ib"><div class="ib-t">🌡️ Heat Stress — Nigerian-Specific</div><div class="ib-b">During Nigeria's hot dry season (Feb–May), heat stress causes significant losses. Provide shade net roof and side curtains. Feed in cooler parts of day (early morning, late evening). Add electrolytes and vitamin C in water. Ensure strong airflow — stagnant hot air kills more birds than heat alone. In extreme heat, cool water is more important than feed.</div></div>
+          </div>
+
+          <div id="ckt-startup" class="tabp">
+            <div class="tip"><div class="tip-b"><strong>Startup Estimate — 500 Broilers (1 Cycle, 2025–2026)</strong> Approximate figures based on Nigerian market rates. Costs vary significantly by state and season.</div></div>
+            <div class="card mb4"><div class="ch"><div class="ct">Cost Breakdown — 500 Birds</div></div><div style="overflow-x:auto"><table class="ftbl"><thead><tr><th>Item</th><th>Est. Cost (₦)</th><th>Notes</th></tr></thead><tbody><tr><td>500 DOCs</td><td>125,000–175,000</td><td>₦250–₦350 per chick</td></tr><tr><td>Feed (all phases)</td><td>350,000–480,000</td><td>~35 bags × 8 weeks</td></tr><tr><td>Vaccines &amp; Drugs</td><td>25,000–45,000</td><td>Full schedule + medication</td></tr><tr><td>Litter &amp; Bedding</td><td>15,000–22,000</td><td>Wood shavings per cycle</td></tr><tr><td>Electricity / Generator</td><td>20,000–40,000</td><td>Brooding + lighting 8 wks</td></tr><tr><td>Labour</td><td>30,000–60,000</td><td>1–2 helpers per cycle</td></tr><tr><td style="font-weight:700">Total Operating Cost</td><td style="font-weight:700">₦565k–₦822k</td><td>Excluding housing build</td></tr></tbody></table></div></div>
+            <div class="card mb4"><div class="ch"><div class="ct">Expected Return — 500 Birds</div></div><div class="cb">
+              <div class="dr"><div class="dk">Surviving Birds</div><div class="dv">~475–485 (at 3–5% mortality)</div></div>
+              <div class="dr"><div class="dk">Avg Market Weight</div><div class="dv">2.0–2.5 kg per bird</div></div>
+              <div class="dr"><div class="dk">Price per kg (live)</div><div class="dv">₦2,800–₦3,500</div></div>
+              <div class="dr"><div class="dk">Total Revenue</div><div class="dv">₦950,000 – ₦1,450,000</div></div>
+              <div class="dr"><div class="dk">Net Profit per Cycle</div><div class="dv">₦170,000 – ₦628,000</div></div>
+              <div class="dr"><div class="dk">Cycles per Year</div><div class="dv">5–6 (includes 2-week cleanup)</div></div>
+            </div></div>
+            <div class="alrt i"><div class="alrt-ic">💡</div><div><div class="alrt-t">Scale Recommendation for First-Timers</div><div class="alrt-b">Start with 200–300 birds for your first cycle. Learn the system and absorb potential losses without devastating your capital. Scale up once you understand mortality patterns, feed consumption rates, and market timing in your specific location.</div></div></div>
+          </div>
+        </div>
+
+        <!-- TURKEY, DUCK, GUINEA — Coming V2 -->
+        <div id="pc-turkey" style="display:none">
+          <div class="coming-soon"><div class="cs-icon">🦃</div><div class="cs-h">Turkey Data Coming in V2</div><div class="cs-d">Full turkey care data — poult management, blackhead disease prevention, growth stages, Sallah market timing, and startup guide — is being added in Version 2.</div><div class="cs-bdg">V2 — Coming Next</div></div>
+        </div>
+        <div id="pc-duck" style="display:none">
+          <div class="coming-soon"><div class="cs-icon">🦆</div><div class="cs-h">Duck Data Coming in V2</div><div class="cs-d">Duck farming guide including Muscovy vs Pekin, niacin requirements, duckling care, and market data will be available in Version 2.</div><div class="cs-bdg">V2 — Coming Next</div></div>
+        </div>
+        <div id="pc-guinea" style="display:none">
+          <div class="coming-soon"><div class="cs-icon">🐦</div><div class="cs-h">Guinea Fowl Data Coming in V2</div><div class="cs-d">Guinea fowl (Zuru/Tolo) care guide, keet management, foraging optimisation, and market data for Nigerian conditions is coming in Version 2.</div><div class="cs-bdg">V2 — Coming Next</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── LIVESTOCK ─── -->
+    <div id="v-livestock" class="view">
+      <div class="ph"><div><h1>Livestock Management</h1><div class="ph-sub">Full livestock data coming in Version 2</div></div></div>
+      <div class="ca">
+        <div class="chips">
+          <div class="chip on" onclick="selChip(this,'lc','goat')">🐐 Goat</div>
+          <div class="chip" onclick="selChip(this,'lc','sheep')">🐑 Sheep / Ram</div>
+          <div class="chip" onclick="selChip(this,'lc','cow')">🐄 Cattle</div>
+          <div class="chip" onclick="selChip(this,'lc','pig')">🐖 Pig</div>
+          <div class="chip add-c" onclick="openM('m-addtype')">+ Add Type</div>
+        </div>
+        <div id="lc-goat"><div class="coming-soon"><div class="cs-icon">🐐</div><div class="cs-h">Goat Data Coming in V2</div><div class="cs-d">Full goat farming guide: West African Dwarf vs Sahel breeds, life stages from birth to market, PPR vaccination, FAMACHA deworming, breeding cycles, Sallah demand, and startup cost breakdown for Nigerian conditions.</div><div class="cs-bdg">V2 — In Development</div></div></div>
+        <div id="lc-sheep" style="display:none"><div class="coming-soon"><div class="cs-icon">🐑</div><div class="cs-h">Sheep / Ram Data Coming in V2</div><div class="cs-d">Comprehensive sheep guide including Yankasa, Uda, and Balami breeds, Sallah intensive fattening strategy, and annual productivity projections for Nigerian farms.</div><div class="cs-bdg">V2 — In Development</div></div></div>
+        <div id="lc-cow" style="display:none"><div class="coming-soon"><div class="cs-icon">🐄</div><div class="cs-h">Cattle Data Coming in V2</div><div class="cs-d">Complete cattle management guide: White Fulani vs Friesian cross breeds, feedlot fattening, FMD vaccination programme, dry-season feed management, and commercial ranching startup guide.</div><div class="cs-bdg">V2 — In Development</div></div></div>
+        <div id="lc-pig" style="display:none"><div class="coming-soon"><div class="cs-icon">🐖</div><div class="cs-h">Pig Data Coming in V2</div><div class="cs-d">Pig farming guide for southern Nigeria: Large White and Landrace management, African Swine Fever biosecurity, piglet care, feeding programme, and market strategy for non-Muslim regions.</div><div class="cs-bdg">V2 — In Development</div></div></div>
+      </div>
+    </div>
+
+    <!-- ─── FISH POND ─── -->
+    <div id="v-pond" class="view">
+      <div class="ph"><div><h1>Fish Farm / Pond</h1><div class="ph-sub">Catfish management and live pond calculator</div></div><div class="ph-acts"><button class="pbtn p" onclick="openM('m-add')">+ Add Pond</button></div></div>
+      <div class="ca">
+        <div class="chips">
+          <div class="chip on" onclick="selChip(this,'fc','catfish')">🐟 Catfish</div>
+          <div class="chip" onclick="selChip(this,'fc','tilapia')">🐠 Tilapia</div>
+          <div class="chip add-c" onclick="openM('m-addtype')">+ Add Species</div>
+        </div>
+
+        <div id="fc-catfish">
+          <div class="tabs">
+            <div class="tab on" onclick="swTab(this,'cft','overview')">📋 Overview</div>
+            <div class="tab" onclick="swTab(this,'cft','calc')">🧮 Pond Calculator</div>
+            <div class="tab" onclick="swTab(this,'cft','stages')">📈 Growth Stages</div>
+            <div class="tab" onclick="swTab(this,'cft','water')">💧 Water Quality</div>
+            <div class="tab" onclick="swTab(this,'cft','startup')">🚀 Startup</div>
+          </div>
+
+          <div id="cft-overview" class="tabp on">
+            <div class="tip"><div class="tip-b"><strong>African Catfish Dominance in Nigeria</strong> Clarias gariepinus is the backbone of Nigerian aquaculture. Air-breathing, extremely hardy, grows rapidly under intensive conditions, and commands strong prices at ALL stages — fingerlings to jumbo. Sold at nearly every size in Nigerian markets.</div></div>
+            <div class="g2 mb4">
+              <div class="card"><div class="ch"><div class="ct">Species Profile</div></div><div class="cb">
+                <div class="dr"><div class="dk">Species</div><div class="dv">Clarias gariepinus (African Catfish)</div></div>
+                <div class="dr"><div class="dk">Full Commercial Size</div><div class="dv">1.0–2.0 kg in standard grow-out</div></div>
+                <div class="dr"><div class="dk">Time to Table Size</div><div class="dv">5–7 months (targeting 500g–1kg)</div></div>
+                <div class="dr"><div class="dk">Optimal Temperature</div><div class="dv">26–30°C (Nigerian ambient usually ideal)</div></div>
+                <div class="dr"><div class="dk">Special Ability</div><div class="dv">Can breathe atmospheric air — survives low oxygen better than most fish</div></div>
+                <div class="dr"><div class="dk">Market Price</div><div class="dv">₦1,200–₦2,800/kg (size-dependent)</div></div>
+              </div></div>
+              <div class="card"><div class="ch"><div class="ct">Pond Types</div></div><div class="cb">
+                <div class="dr"><div class="dk">Earthen Pond</div><div class="dv">Most common. Low cost. Natural algae food. 50–150 fish/m³.</div></div>
+                <div class="dr"><div class="dk">Concrete Tank</div><div class="dv">High control. More costly. 200–400 fish/m³ intensive.</div></div>
+                <div class="dr"><div class="dk">Tarpaulin Tank</div><div class="dv">Cheapest startup. Flexible. Popular for beginners. 100–200 fish/m³.</div></div>
+                <div class="dr"><div class="dk">Flow-Through</div><div class="dv">Highest density. Requires constant fresh water supply.</div></div>
+              </div></div>
+            </div>
+          </div>
+
+          <div id="cft-calc" class="tabp">
+            <div class="tip"><div class="tip-b"><strong>Live Pond Calculator</strong> Enter your pond dimensions and fish data below. All results update automatically as you type — no submit button needed.</div></div>
+            <div class="card mb4"><div class="ch"><div class="ct">Pond &amp; Fish Inputs</div></div><div class="cb">
+              <div class="calc-g">
+                <div class="calc-f"><div class="calc-lbl">Number of Fish</div><div class="calc-iw"><input class="calc-inp" type="number" id="ci-fish" value="1000" oninput="calcPond()"><div class="calc-u">fish</div></div></div>
+                <div class="calc-f"><div class="calc-lbl">Avg Weight per Fish</div><div class="calc-iw"><input class="calc-inp" type="number" id="ci-wt" value="300" oninput="calcPond()"><div class="calc-u">grams</div></div></div>
+                <div class="calc-f"><div class="calc-lbl">Pond Length</div><div class="calc-iw"><input class="calc-inp" type="number" id="ci-len" value="10" oninput="calcPond()"><div class="calc-u">metres</div></div></div>
+                <div class="calc-f"><div class="calc-lbl">Pond Width</div><div class="calc-iw"><input class="calc-inp" type="number" id="ci-wid" value="5" oninput="calcPond()"><div class="calc-u">metres</div></div></div>
+                <div class="calc-f"><div class="calc-lbl">Water Depth</div><div class="calc-iw"><input class="calc-inp" type="number" id="ci-dep" value="1.2" step="0.1" oninput="calcPond()"><div class="calc-u">metres</div></div></div>
+                <div class="calc-f"><div class="calc-lbl">Growth Stage</div><div class="calc-iw"><select class="calc-inp" id="ci-stage" onchange="calcPond()"><option value="fingerling">Fingerling (1–10g)</option><option value="juvenile">Juvenile (10–100g)</option><option value="grower" selected>Grower (100–500g)</option><option value="table">Table Size (500g+)</option></select></div></div>
+              </div>
+            </div></div>
+            <div class="slbl">Auto-Calculated Results</div>
+            <div class="res-g">
+              <div class="res-c"><div class="res-v" id="r-bio">300 kg</div><div class="res-l">Total Biomass</div><div class="res-n">All fish combined</div></div>
+              <div class="res-c"><div class="res-v" id="r-den">16.7/m³</div><div class="res-l">Stocking Density</div><div class="res-n" id="r-den-n">Within safe range</div></div>
+              <div class="res-c"><div class="res-v" id="r-feed">12.0 kg/day</div><div class="res-l">Daily Feed Amount</div><div class="res-n" id="r-feed-n">4% biomass — grower stage</div></div>
+              <div class="res-c"><div class="res-v" id="r-wchg">Every 3 days</div><div class="res-l">Water Change Interval</div><div class="res-n">30% exchange each time</div></div>
+              <div class="res-c"><div class="res-v" id="r-o2">Moderate</div><div class="res-l">Oxygen Demand Level</div><div class="res-n">Based on biomass/volume</div></div>
+              <div class="res-c"><div class="res-v" id="r-vol">60.0 m³</div><div class="res-l">Pond Volume</div><div class="res-n">Length × Width × Depth</div></div>
+            </div>
+            <div class="alrt i mt4"><div class="alrt-ic">💡</div><div><div class="alrt-t">About These Calculations</div><div class="alrt-b">Results are evidence-based estimates for intensive catfish farming in Nigeria without mechanical aeration. Adding aeration doubles or triples safe stocking density. Feed consumption varies with water temperature and fish behaviour — observe feed intake daily and adjust accordingly.</div></div></div>
+          </div>
+
+          <div id="cft-stages" class="tabp">
+            <div class="tl">
+              <div class="tl-i"><div class="tl-dot tl-h"></div><div class="tl-hdr"><div class="tl-nm">Fingerling</div><span class="bdg bg">2–6 Weeks | 1–10g | 3–5cm</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">1–10g</div><div class="tm-k">Weight</div></div><div class="tl-m"><div class="tm-v">45% Protein</div><div class="tm-k">Feed</div></div><div class="tl-m"><div class="tm-v">5–6x/day</div><div class="tm-k">Feed Freq</div></div></div><div class="tl-note">Purchase from reputable hatcheries (NIFFR, Kainji, or licensed private hatcheries). Acclimatise before stocking — float bag in pond for 30 minutes then slowly mix water. Feed fine crumble 5–6 times daily. Monitor for cannibalism — grade by size every 2 weeks to reduce size variation.</div></div></div>
+              <div class="tl-i"><div class="tl-dot tl-g"></div><div class="tl-hdr"><div class="tl-nm">Juvenile</div><span class="bdg bg">1.5–3 Months | 10–100g | 5–12cm</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">10–100g</div><div class="tm-k">Weight</div></div><div class="tl-m"><div class="tm-v">40–45%</div><div class="tm-k">Feed Protein</div></div><div class="tl-m"><div class="tm-v">3–4x/day</div><div class="tm-k">Feed Freq</div></div></div><div class="tl-note">Grade by size every 3–4 weeks — size variation drives cannibalism at this stage. Begin transitioning to 40% floating pellet. Can be sold to nursery-to-growout operators at this stage. Water quality management becomes increasingly critical as biomass builds.</div></div></div>
+              <div class="tl-i"><div class="tl-dot tl-g"></div><div class="tl-hdr"><div class="tl-nm">Grower</div><span class="bdg bg">3–6 Months | 100–500g | 18–30cm</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">100–500g</div><div class="tm-k">Weight</div></div><div class="tl-m"><div class="tm-v">40%</div><div class="tm-k">Feed Protein</div></div><div class="tl-m"><div class="tm-v">2–3x/day</div><div class="tm-k">Feed Freq</div></div></div><div class="tl-note">Most productive growth phase. Marketable as medium at 200–350g. Monitor water quality closely — heavy feed input increases ammonia and nitrate levels. Strong demand from local markets, restaurants, and direct buyers at ₦1,500–₦2,000/kg.</div></div></div>
+              <div class="tl-i"><div class="tl-dot tl-f"></div><div class="tl-hdr"><div class="tl-nm">Table Size / Jumbo</div><span class="bdg br">6–12 Months | 500g–1.5kg+ | 30–50cm</span></div><div class="tl-body"><div class="tl-met"><div class="tl-m"><div class="tm-v">500g–1.5kg</div><div class="tm-k">Weight</div></div><div class="tl-m"><div class="tm-v">35%</div><div class="tm-k">Feed Protein</div></div><div class="tl-m"><div class="tm-v">1–2x/day</div><div class="tm-k">Feed Freq</div></div></div><div class="tl-note">Premium market value — restaurants and hotels pay ₦2,000–₦2,800/kg for jumbo catfish. Feed 1–2 times daily. Harvest fish that reach target size early — carrying costs increase significantly above 1 kg. Jumbo catfish above 1.5 kg command very premium prices.</div></div></div>
+            </div>
+          </div>
+
+          <div id="cft-water" class="tabp">
+            <div class="g2 mb4">
+              <div class="card"><div class="ch"><div class="ct">Ideal Water Parameters</div></div><div class="cb">
+                <div class="dr"><div class="dk">Temperature</div><div class="dv">26–30°C (Nigerian ambient usually ideal)</div></div>
+                <div class="dr"><div class="dk">pH Level</div><div class="dv">6.5–8.5 (neutral to slightly alkaline)</div></div>
+                <div class="dr"><div class="dk">Dissolved Oxygen</div><div class="dv">Above 5 mg/L; minimum safe: 3 mg/L</div></div>
+                <div class="dr"><div class="dk">Ammonia (NH₃)</div><div class="dv">Less than 0.02 mg/L — very toxic above this</div></div>
+                <div class="dr"><div class="dk">Salinity</div><div class="dv">Freshwater only — less than 0.5 ppt</div></div>
+              </div></div>
+              <div class="card"><div class="ch"><div class="ct">Reading Pond Colour</div></div><div class="cb">
+                <div class="dr"><div class="dk">✅ Light green / emerald</div><div class="dv">Good — healthy algae bloom, oxygen-rich</div></div>
+                <div class="dr"><div class="dk">⚠️ Dark green (thick)</div><div class="dv">Too much algae — reduce feed, partial water change</div></div>
+                <div class="dr"><div class="dk">⚠️ Brown / murky</div><div class="dv">Excess organic matter — water change needed now</div></div>
+                <div class="dr"><div class="dk">🚨 Black / foul smell</div><div class="dv">Danger — anaerobic and toxic. Emergency change.</div></div>
+                <div class="dr"><div class="dk">⚠️ Persistent foam</div><div class="dv">Overfeeding or disease — reduce feed, check fish</div></div>
+              </div></div>
+            </div>
+            <div class="ib mb3"><div class="ib-t">💧 Water Change Guidelines</div><div class="ib-b">For intensive concrete or tarpaulin tanks: change <strong>20–40% of water every 2–5 days</strong> depending on stocking density and feed input. In earthen ponds: change 10–20% every 7–14 days (algae naturally processes nutrients). Always use the same-temperature water for exchanges. Use the Pond Calculator tab for a tailored interval for your specific setup.</div></div>
+            <div class="alrt d"><div class="alrt-ic">⚠️</div><div><div class="alrt-t">Warning Signs — Act Immediately</div><div class="alrt-b">Fish coming to the surface to gulp air (not feeding behaviour), water shifting brown or black, strong ammonia or rotten egg smell, reduced fish activity and appetite, persistent surface foam. Poor water quality kills fish faster than disease — act within hours, not days.</div></div></div>
+          </div>
+
+          <div id="cft-startup" class="tabp">
+            <div class="card mb4"><div class="ch"><div class="ct">Startup Cost — 1,000 Catfish (Tarpaulin Pond)</div></div><div style="overflow-x:auto"><table class="ftbl"><thead><tr><th>Item</th><th>Est. Cost (₦)</th><th>Notes</th></tr></thead><tbody><tr><td>1,000 Fingerlings</td><td>15,000–35,000</td><td>₦15–₦35 per fingerling</td></tr><tr><td>Tarpaulin Pond (10x5x1.2m)</td><td>45,000–90,000</td><td>Frame + tarpaulin + fittings</td></tr><tr><td>Feed (full cycle ~6 months)</td><td>130,000–200,000</td><td>Floating pellets all stages</td></tr><tr><td>Aerator / Pump</td><td>15,000–40,000</td><td>Optional but strongly recommended</td></tr><tr><td>Medications / Supplements</td><td>5,000–12,000</td><td>Salt, vitamins, antibiotics</td></tr><tr><td>Labour / Sundry</td><td>20,000–40,000</td><td>6-month operating period</td></tr><tr><td style="font-weight:700">Total Investment</td><td style="font-weight:700">₦230,000–₦417,000</td><td>One pond, one cycle</td></tr></tbody></table></div></div>
+            <div class="card"><div class="ch"><div class="ct">Expected Return — 1,000 Catfish</div></div><div class="cb">
+              <div class="dr"><div class="dk">Survival Rate</div><div class="dv">80–90% (800–900 fish at harvest)</div></div>
+              <div class="dr"><div class="dk">Avg Harvest Weight</div><div class="dv">700g–1.2 kg per fish</div></div>
+              <div class="dr"><div class="dk">Market Price</div><div class="dv">₦1,400–₦2,000/kg</div></div>
+              <div class="dr"><div class="dk">Total Revenue</div><div class="dv">₦784,000 – ₦2,160,000</div></div>
+              <div class="dr"><div class="dk">Net Profit (est.)</div><div class="dv">₦350,000 – ₦1,743,000 per cycle</div></div>
+              <div class="dr"><div class="dk">Cycles per Year</div><div class="dv">1–2 (depending on restocking timing)</div></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div id="fc-tilapia" style="display:none">
+          <div class="coming-soon"><div class="cs-icon">🐠</div><div class="cs-h">Tilapia Data Coming in V2</div><div class="cs-d">Tilapia (Oreochromis niloticus) management guide for Nigeria — including all-male stocking strategies, growth stage data, and feed programme — coming in Version 2.</div><div class="cs-bdg">V2 — In Development</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── MARKETPLACE ─── -->
+    <div id="v-market" class="view">
+      <div class="ph"><div><h1>Marketplace</h1><div class="ph-sub">Browse verified farms and place orders</div></div><div class="ph-acts"><button class="pbtn p">+ List Product</button></div></div>
+      <div class="ca">
+        <div class="alrt i mb4"><div class="alrt-ic">🏗️</div><div><div class="alrt-t">Marketplace — Full Launch in V3</div><div class="alrt-b">The full marketplace with farm listings, buyer ordering, and seller management is launching in Version 3. A preview of the interface is shown below.</div></div></div>
+        <div class="g3">
+          <div class="card"><div style="height:80px;background:linear-gradient(135deg,#1a4228,#2e7448);display:flex;align-items:center;justify-content:center;font-size:2rem">🐔</div><div class="cb"><div style="font-family:var(--fh);font-size:.83rem;font-weight:700;color:var(--t9);margin-bottom:4px">Greenfields Poultry</div><div style="font-size:.7rem;color:var(--t3);margin-bottom:var(--s3)">📍 Ikeja, Lagos</div><div style="display:flex;gap:var(--s2)"><span class="bdg bg">Broiler</span><span class="bdg bo">Eggs</span></div><div style="margin-top:var(--s3);font-size:.7rem;color:var(--t4)">⭐ 4.9 · 124 reviews</div></div></div>
+          <div class="card"><div style="height:80px;background:linear-gradient(135deg,#5a3c10,#a06820);display:flex;align-items:center;justify-content:center;font-size:2rem">🐐</div><div class="cb"><div style="font-family:var(--fh);font-size:.83rem;font-weight:700;color:var(--t9);margin-bottom:4px">Northern Livestock Hub</div><div style="font-size:.7rem;color:var(--t3);margin-bottom:var(--s3)">📍 Nasarawa, Kano</div><div style="display:flex;gap:var(--s2)"><span class="bdg bo">Rams</span><span class="bdg bg">Goats</span></div><div style="margin-top:var(--s3);font-size:.7rem;color:var(--t4)">⭐ 4.7 · 88 reviews</div></div></div>
+          <div class="card"><div style="height:80px;background:linear-gradient(135deg,#1a3550,#2a5880);display:flex;align-items:center;justify-content:center;font-size:2rem">🐟</div><div class="cb"><div style="font-family:var(--fh);font-size:.83rem;font-weight:700;color:var(--t9);margin-bottom:4px">AquaHarvest Catfish Farm</div><div style="font-size:.7rem;color:var(--t3);margin-bottom:var(--s3)">📍 Sagamu, Ogun State</div><div style="display:flex;gap:var(--s2)"><span class="bdg bb">Catfish</span><span class="bdg bg">Live &amp; Smoked</span></div><div style="margin-top:var(--s3);font-size:.7rem;color:var(--t4)">⭐ 4.8 · 67 reviews</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── LEARNING HUB ─── -->
+    <div id="v-learn" class="view">
+      <div class="ph"><div><h1>Learning Hub</h1><div class="ph-sub">Guides, tutorials, and expert knowledge</div></div></div>
+      <div class="ca">
+        <div class="coming-soon"><div class="cs-icon">📚</div><div class="cs-h">Learning Hub Coming in V3</div><div class="cs-d">Structured guides on startup planning, disease prevention, breeding cycles, market strategies, and Nigerian farming regulations — organised for both active farmers and those starting out.</div><div class="cs-bdg">V3 — Queued</div></div>
+        <div class="slbl">Biosecurity Quick Checklist</div>
+        <div class="card"><div class="cb" style="padding:var(--s3) var(--s5)">
+          <div class="tog-row"><div><div class="tog-t">Footbath at farm entrance</div><div class="tog-s">Disinfectant changed every 48 hours</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Vaccination schedule on track</div><div class="tog-s">All birds vaccinated per age chart</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Quarantine area available</div><div class="tog-s">Separate pen for sick or new animals</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">No visitors in animal areas</div><div class="tog-s">Restrict access to farm staff only</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Feed stored properly</div><div class="tog-s">Dry, elevated, sealed — no rodent access</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Mortalities recorded and removed</div><div class="tog-s">Dead animals removed same day and disposed safely</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ─── PROFILE ─── -->
+    <div id="v-profile" class="view">
+      <div style="background:linear-gradient(135deg,var(--g7),var(--g5));padding:var(--s8) var(--s6);display:flex;align-items:flex-end;gap:var(--s4)">
+        <div style="width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:1.3rem;font-weight:700;color:#fff">AO</div>
+        <div><div style="font-family:var(--fh);font-size:1.15rem;font-weight:700;color:#fff">Adeola Okonkwo</div><div style="font-size:.72rem;color:rgba(255,255,255,.48);margin-top:3px">Farm Manager · Lagos, Nigeria · Member since 2024</div></div>
+      </div>
+      <div class="ca">
+        <div class="slbl">Notifications</div>
+        <div class="card mb4"><div class="cb" style="padding:var(--s3) var(--s5)">
+          <div class="tog-row"><div><div class="tog-t">Feeding Reminders</div><div class="tog-s">Alerts when animals are due for feeding</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Health Alerts</div><div class="tog-s">Notify when health records need updating</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Water Change Reminders</div><div class="tog-s">Pond water change due notifications</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Vaccination Due Dates</div><div class="tog-s">Vaccine schedule reminders 3 days ahead</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="tog-row"><div><div class="tog-t">Market Price Updates</div><div class="tog-s">Alerts when nearby market prices change</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+        </div></div>
+        <div class="slbl">About FarmIQ</div>
+        <div class="card"><div class="cb">
+          <div class="dr"><div class="dk">Version</div><div class="dv">1.0 — Phase 1 Build</div></div>
+          <div class="dr"><div class="dk">Target Market</div><div class="dv">Nigeria — Farmers, Aspiring Farmers, Buyers</div></div>
+          <div class="dr"><div class="dk">Farm Sections</div><div class="dv">Poultry (V1), Livestock (V2), Fish Pond (V1)</div></div>
+          <div class="dr"><div class="dk">Monetisation</div><div class="dv">Freemium (Farm+ subscription), Marketplace commission, Data insights</div></div>
+          <div class="dr"><div class="dk">Tagline</div><div class="dv">Every Farm. Smarter.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MOBILE NAV -->
+<div class="bot-nav">
+  <button class="bn-i on" onclick="showV('home',this)"><div class="bn-ic">🏠</div><div class="bn-l">Home</div></button>
+  <button class="bn-i" onclick="showV('poultry',this)"><div class="bn-ic">🐔</div><div class="bn-l">Poultry</div></button>
+  <button class="bn-i" onclick="showV('pond',this)"><div class="bn-ic">🐟</div><div class="bn-l">Pond</div></button>
+  <button class="bn-i" onclick="showV('market',this)"><div class="bn-ic">🛒</div><div class="bn-l">Market</div></button>
+  <button class="bn-i" onclick="showV('profile',this)"><div class="bn-ic">👤</div><div class="bn-l">Profile</div></button>
+</div>
+
+<!-- MODALS -->
+<div id="m-add" class="modal-ov" onclick="if(event.target===this)closeM('m-add')">
+  <div class="modal">
+    <div class="modal-t">Add New Record</div>
+    <div class="fld"><label class="flbl">Record Type</label><select class="fsel"><option>Animal Record</option><option>Health Log</option><option>Feeding Log</option><option>Expense Record</option><option>Sale Record</option></select></div>
+    <div class="fld"><label class="flbl">Farm Section</label><select class="fsel"><option>Poultry</option><option>Livestock</option><option>Fish Pond</option></select></div>
+    <div class="fld"><label class="flbl">Animal / Item</label><input class="finp" type="text" placeholder="e.g. 500 Broilers, 12 Goats, 1000 Catfish..."></div>
+    <div class="fld"><label class="flbl">Date</label><input class="finp" type="date" value="2026-04-06"></div>
+    <div class="fld"><label class="flbl">Notes</label><input class="finp" type="text" placeholder="Any additional notes..."></div>
+    <div class="modal-acts"><button class="btn-sec" onclick="closeM('m-add')">Cancel</button><button class="btn-prim" onclick="closeM('m-add')">Save Record</button></div>
+  </div>
+</div>
+<div id="m-addtype" class="modal-ov" onclick="if(event.target===this)closeM('m-addtype')">
+  <div class="modal">
+    <div class="modal-t">Add Custom Animal Type</div>
+    <div class="alrt i mb4"><div class="alrt-ic">💡</div><div><div class="alrt-t">Custom Animal Types</div><div class="alrt-b">Add any animal not in the list. FarmIQ will provide general care guidance and you can add your own records for it. Your custom type will appear in the chip selector.</div></div></div>
+    <div class="fld"><label class="flbl">Animal Name</label><input class="finp" id="new-type-name" type="text" placeholder="e.g. Ostrich, Quail, Rabbit, Snail..."></div>
+    <div class="fld"><label class="flbl">Farm Section</label><select class="fsel" id="new-type-sec"><option>Poultry</option><option>Livestock</option><option>Fish Pond</option></select></div>
+    <div class="modal-acts"><button class="btn-sec" onclick="closeM('m-addtype')">Cancel</button><button class="btn-prim" onclick="addCustomType()">Add Animal</button></div>
+  </div>
+</div>
+<div id="m-notif" class="modal-ov" onclick="if(event.target===this)closeM('m-notif')">
+  <div class="modal">
+    <div class="modal-t">Alerts &amp; Reminders</div>
+    <div class="alrt d mb3"><div class="alrt-ic">🚨</div><div><div class="alrt-t">3 Broilers — Respiratory Stress</div><div class="alrt-b">Pen A, Row 4 · Reported 7:50 AM · Isolate and monitor these birds immediately</div></div></div>
+    <div class="alrt w mb3"><div class="alrt-ic">💧</div><div><div class="alrt-t">Pond 1 Water Change Due</div><div class="alrt-b">Last changed 4 days ago · Schedule 30% exchange today</div></div></div>
+    <div class="alrt ok mb3"><div class="alrt-ic">💊</div><div><div class="alrt-t">Newcastle Booster Due in 3 Days</div><div class="alrt-b">All broilers (1,500 birds) · Day 28 booster dose</div></div></div>
+    <div class="alrt i"><div class="alrt-ic">🐛</div><div><div class="alrt-t">Goat Deworming Due in 7 Days</div><div class="alrt-b">32 goats · Monthly FAMACHA check + anthelmintic treatment</div></div></div>
+    <div class="modal-acts"><button class="btn-prim" onclick="closeM('m-notif')">Dismiss All</button></div>
+  </div>
+</div>
+
+<script>
+// ─── SPLASH → ONBOARDING ───
+setTimeout(function(){
+  document.getElementById('sp').classList.add('out');
+  setTimeout(function(){
+    document.getElementById('sp').style.display='none';
+    document.getElementById('ob').classList.remove('out');
+  },420);
+},2700);
+
+// ─── ONBOARDING ───
+var curSl=0;
+function goSl(n){
+  document.querySelectorAll('.ob-sl').forEach(function(s,i){
+    s.classList.remove('a','p');
+    if(i===n)s.classList.add('a');
+    else if(i<n)s.classList.add('p');
+  });
+  document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('on',i===n);});
+  curSl=n;
+  var btn=document.getElementById('ob-btn');
+  if(n===2){btn.textContent='Get Started →';btn.onclick=goUT;}
+  else{btn.textContent='Next →';btn.onclick=nextSl;}
+}
+function nextSl(){if(curSl<2)goSl(curSl+1);}
+function goUT(){
+  document.getElementById('ob').classList.add('out');
+  setTimeout(function(){
+    document.getElementById('ob').style.display='none';
+    document.getElementById('ut').classList.remove('out');
+  },420);
+}
+
+// ─── USER TYPE ───
+function selType(el){
+  document.querySelectorAll('.ut-c').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  document.getElementById('go-btn').disabled=false;
+}
+function enterApp(){
+  document.getElementById('ut').classList.add('out');
+  setTimeout(function(){
+    document.getElementById('ut').style.display='none';
+    document.getElementById('app').style.display='flex';
+    document.getElementById('app').classList.add('on');
+  },420);
+}
+
+// ─── VIEW NAVIGATION ───
+function showV(name,navEl){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+  var v=document.getElementById('v-'+name);
+  if(v){v.classList.add('on');var ca=v.querySelector('.ca');if(ca)ca.scrollTop=0;}
+  document.querySelectorAll('.sb-i').forEach(function(i){i.classList.remove('on');});
+  document.querySelectorAll('.bn-i').forEach(function(i){i.classList.remove('on');});
+  if(navEl){
+    if(navEl.classList.contains('sb-i'))navEl.classList.add('on');
+    if(navEl.classList.contains('bn-i'))navEl.classList.add('on');
+  }
+}
+
+// ─── CHIP SELECTOR ───
+function selChip(el,prefix,id){
+  var parent=el.closest('.chips');
+  if(parent)parent.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  document.querySelectorAll('[id^="'+prefix+'-"]').forEach(function(p){p.style.display='none';});
+  var panel=document.getElementById(prefix+'-'+id);
+  if(panel)panel.style.display='block';
+}
+
+// ─── TAB SWITCHER ───
+function swTab(el,prefix,id){
+  el.parentElement.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+  var pref=prefix+'-';
+  document.querySelectorAll('[id^="'+pref+'"]').forEach(function(p){p.classList.remove('on');});
+  var tgt=document.getElementById(prefix+'-'+id);
+  if(tgt)tgt.classList.add('on');
+}
+
+// ─── ACCORDION ───
+function togAcc(id){
+  var acc=document.getElementById(id);
+  if(!acc)return;
+  var isOpen=acc.classList.contains('open');
+  acc.classList.toggle('open');
+  var body=acc.querySelector('.acc-body');
+  if(body)body.style.maxHeight=isOpen?'0':(body.scrollHeight+200)+'px';
+}
+document.querySelectorAll('.acc.open .acc-body').forEach(function(b){b.style.maxHeight=(b.scrollHeight+200)+'px';});
+
+// ─── MODAL ───
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+
+// ─── ADD CUSTOM TYPE ───
+function addCustomType(){
+  var name=document.getElementById('new-type-name').value.trim();
+  if(!name){alert('Please enter an animal name.');return;}
+  var sec=document.getElementById('new-type-sec').value;
+  var prefix={'Poultry':'pc','Livestock':'lc','Fish Pond':'fc'}[sec];
+  var chipGroups=document.querySelectorAll('.chips');
+  chipGroups.forEach(function(cg){
+    var addChip=cg.querySelector('.chip.add-c');
+    if(addChip){
+      var newChip=document.createElement('div');
+      newChip.className='chip';
+      var safeId=name.toLowerCase().replace(/[^a-z0-9]/g,'-');
+      newChip.innerHTML=name;
+      newChip.onclick=function(){selChip(this,prefix,safeId);};
+      cg.insertBefore(newChip,addChip);
+    }
+  });
+  closeM('m-addtype');
+  document.getElementById('new-type-name').value='';
+}
+
+// ─── POND CALCULATOR ───
+function calcPond(){
+  var fish=parseFloat(document.getElementById('ci-fish').value)||0;
+  var wt=parseFloat(document.getElementById('ci-wt').value)||0;
+  var len=parseFloat(document.getElementById('ci-len').value)||0;
+  var wid=parseFloat(document.getElementById('ci-wid').value)||0;
+  var dep=parseFloat(document.getElementById('ci-dep').value)||0;
+  var stage=document.getElementById('ci-stage').value;
+  var vol=len*wid*dep;
+  var biomass=(fish*wt)/1000;
+  var density=vol>0?fish/vol:0;
+  var feedRates={fingerling:0.10,juvenile:0.065,grower:0.04,table:0.025};
+  var feedPerDay=biomass*(feedRates[stage]||0.04);
+  var safeMax={fingerling:500,juvenile:300,grower:150,table:80};
+  var maxD=safeMax[stage]||150;
+  var denNote=density<=maxD?'Within safe range':'⚠️ Overstocked — reduce fish count';
+  var o2Ratio=vol>0?biomass/vol:0;
+  var o2Label=o2Ratio<1?'Low':'Moderate';
+  if(o2Ratio>2.5)o2Label='High';
+  if(o2Ratio>4)o2Label='⚠️ Very High — add aeration';
+  var daysInterval=3;
+  if(density<50)daysInterval=10;
+  else if(density<100)daysInterval=6;
+  else if(density<200)daysInterval=3;
+  else daysInterval=2;
+  function set(id,val){var el=document.getElementById(id);if(el)el.textContent=val;}
+  set('r-bio',biomass.toFixed(0)+' kg');
+  set('r-den',density.toFixed(1)+'/m³');
+  set('r-den-n',denNote);
+  set('r-feed',feedPerDay.toFixed(1)+' kg/day');
+  set('r-feed-n',(((feedRates[stage]||0.04)*100).toFixed(0))+'% biomass — '+stage+' stage');
+  set('r-wchg','Every '+daysInterval+' days');
+  set('r-o2',o2Label);
+  set('r-vol',vol.toFixed(1)+' m³');
+}
+calcPond();
+</script>
+</body>
+</html>
